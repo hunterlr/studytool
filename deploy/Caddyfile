@@ -1,0 +1,33 @@
+studytool.example.com {
+	encode zstd gzip
+	request_body {
+		max_size 1MB
+	}
+
+	# 透传真实客户端 IP，限流按人计数
+	reverse_proxy /api/* 127.0.0.1:3000 {
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Real-IP {remote_host}
+	}
+
+	# 公共内容（音频、卡片图）直接由 Caddy 出
+	handle_path /files/public/* {
+		root * /opt/studytool/server/uploads/public
+		file_server
+		header Cache-Control "public, max-age=604800"
+	}
+
+	# 兜底：私有图片等仍走 API（带鉴权）
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Real-IP {remote_host}
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}

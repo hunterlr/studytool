@@ -1,0 +1,23 @@
+[Unit]
+Description=studytool API
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=studytool
+Group=studytool
+WorkingDirectory=/opt/studytool/server
+EnvironmentFile=/opt/studytool/server/.env
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=5
+LimitNOFILE=65535
+
+# 基础加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

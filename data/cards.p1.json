@@ -1,0 +1,164 @@
+[
+  {
+    "subject": "zh",
+    "grade": 4,
+    "term": "上",
+    "unit": "阅读方法",
+    "category": "方法卡",
+    "order": 3,
+    "title": "抓住关键语句",
+    "summary": "一段话里最要紧的那句，常在开头或结尾。",
+    "keywords": ["关键语句", "中心句", "阅读"],
+    "body": [
+      { "type": "text", "text": "一段话常常围着一句话写，这句话就是关键语句，可能在开头，也可能在结尾。" },
+      {
+        "type": "list",
+        "items": [
+          "先看第一句和最后一句。",
+          "看哪一句能把其他几句串起来。",
+          "找到后用横线画出来，旁边写一两个词。"
+        ]
+      },
+      { "type": "text", "text": "关键语句不等于最长的句子，别把举的例子当成中心。" }
+    ]
+  },
+  {
+    "subject": "zh",
+    "grade": 4,
+    "term": "上",
+    "unit": "作文",
+    "category": "方法卡",
+    "order": 3,
+    "title": "书信的格式",
+    "summary": "称呼、问候、正文、祝福、署名、日期，一样不能少。",
+    "keywords": ["书信", "格式", "写信"],
+    "body": [
+      {
+        "type": "table",
+        "header": ["位置", "写什么"],
+        "rows": [
+          ["第一行顶格", "称呼 + 冒号"],
+          ["第二行空两格", "问候语"],
+          ["中间", "正文，每段空两格"],
+          ["结尾", "祝福语，分两行"],
+          ["右下方", "署名，下一行写日期"]
+        ]
+      },
+      { "type": "text", "text": "祝福语“此致 敬礼”分两行：“此致”空两格，“敬礼”顶格。" },
+      { "type": "text", "text": "易错：称呼要顶格写，署名和日期在右下方，日期写在署名下面。" }
+    ]
+  },
+  {
+    "subject": "ma",
+    "grade": 4,
+    "term": "上",
+    "unit": "大数",
+    "category": "知识卡",
+    "order": 3,
+    "title": "亿以内数的读写",
+    "summary": "先分级再读，四位一级，从高位读起。",
+    "keywords": ["读数", "写数", "分级"],
+    "body": [
+      { "type": "text", "text": "读数先从右往左四位分一级，再从高位读起；每级末尾的 0 不读，中间连续的 0 只读一个。" },
+      {
+        "type": "list",
+        "items": [
+          "写数也从高位起，一级一级写。",
+          "哪一位上一个单位也没有，就写 0 占位。",
+          "写完用分级线数一数位数对不对。"
+        ]
+      },
+      { "type": "text", "text": "例：30400050 读作三千零四十万零五十。" }
+    ]
+  },
+  {
+    "subject": "ma",
+    "grade": 4,
+    "term": "上",
+    "unit": "面积",
+    "category": "汇总表",
+    "order": 3,
+    "title": "长度与面积单位对照表",
+    "summary": "长度相邻进率 10，面积相邻进率 100，公顷单独记。",
+    "keywords": ["对照表", "长度单位", "面积单位", "公顷", "平方千米"],
+    "body": [
+      {
+        "type": "table",
+        "header": ["长度单位", "换算"],
+        "rows": [
+          ["1 千米", "1000 米"],
+          ["1 米", "10 分米"],
+          ["1 分米", "10 厘米"],
+          ["1 厘米", "10 毫米"]
+        ]
+      },
+      {
+        "type": "table",
+        "header": ["面积单位", "换算"],
+        "rows": [
+          ["1 平方千米", "100 公顷"],
+          ["1 公顷", "10000 平方米"],
+          ["1 平方米", "100 平方分米"],
+          ["1 平方分米", "100 平方厘米"]
+        ]
+      },
+      { "type": "text", "text": "记法：相邻长度单位进率 10，相邻面积单位进率 100；公顷到平方米是 10000，跳过了一级。" }
+    ]
+  },
+  {
+    "subject": "en",
+    "grade": 4,
+    "term": "上",
+    "unit": "词汇",
+    "category": "知识卡",
+    "order": 3,
+    "title": "社区场所词汇",
+    "summary": "hospital、library、park、supermarket 这些身边的场所。",
+    "keywords": ["场所", "hospital", "library", "supermarket", "community"],
+    "body": [
+      {
+        "type": "table",
+        "header": ["英语", "中文"],
+        "rows": [
+          ["hospital", "医院"],
+          ["library", "图书馆"],
+          ["park", "公园"],
+          ["supermarket", "超市"],
+          ["post office", "邮局"],
+          ["school", "学校"]
+        ]
+      },
+      { "type": "text", "text": "说位置常用 next to（挨着）、near（附近）、behind（后面）、in front of（前面）。" },
+      {
+        "type": "list",
+        "items": [
+          "The library is next to the park.",
+          "There is a supermarket near my home."
+        ]
+      }
+    ]
+  },
+  {
+    "subject": "en",
+    "grade": 4,
+    "term": "上",
+    "unit": "句型",
+    "category": "语法卡",
+    "order": 3,
+    "title": "询问位置",
+    "summary": "Where is the library? 答 It’s next to the park.",
+    "keywords": ["Where is", "位置", "next to", "near"],
+    "body": [
+      { "type": "text", "text": "问某个地方在哪：Where is + 地点？答：It’s + 方位短语。地点是复数时用 Where are …？答 They’re …。" },
+      {
+        "type": "table",
+        "header": ["问", "答"],
+        "rows": [
+          ["Where is the hospital?", "It’s next to the school."],
+          ["Where are the parks?", "They’re near the river."]
+        ]
+      },
+      { "type": "text", "text": "常用方位：next to、near、behind、in front of，后面都直接接地名。" }
+    ]
+  }
+]

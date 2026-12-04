@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M2 界面设计 · 错题本</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#fff; --ink:#1f2a44; --sub:#5d6b85; --line:#e3e9f2;
+    --blue:#3b6ef5; --blue-soft:#eaf0ff; --green:#18a978; --green-soft:#e6f7f1;
+    --orange:#f08c3c; --orange-soft:#fff2e6; --purple:#7a5cf0; --purple-soft:#f0ecff;
+    --red:#e5484d; --red-soft:#ffeded;
+    --shadow:0 4px 18px rgba(31,42,68,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+  .hero{background:linear-gradient(135deg,#7a5cf0 0%,#9b85ff 45%,#3b6ef5 100%);color:#fff;padding:44px 0 38px;margin-bottom:24px}
+  .hero h1{margin:0 0 10px;font-size:29px}
+  .hero p{margin:4px 0;font-size:14px;opacity:.94}
+  .hero .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .hero .tags span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);padding:4px 12px;border-radius:999px;font-size:12.5px}
+
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:38px 0 4px}
+  .sec-head .no{font-size:12px;font-weight:700;color:#fff;background:var(--purple);border-radius:6px;padding:2px 9px}
+  .sec-head h2{margin:0;font-size:21px}
+  .sec-head .desc{color:var(--sub);font-size:13px;margin-left:auto}
+  .sec-note{color:var(--sub);font-size:13px;margin:0 0 18px}
+
+  .grid{display:flex;flex-wrap:wrap;gap:32px 28px;margin-top:16px}
+  .item{width:391px}
+  .cap{font-size:13.5px;font-weight:700;margin-bottom:6px}
+  .cap span{font-weight:400;color:var(--sub);font-size:12px;margin-left:6px}
+  .note{font-size:12px;color:var(--sub);line-height:1.75;margin-top:9px}
+  .note b{color:var(--ink)}
+
+  .frame{width:391px;background:#22293a;border-radius:30px;padding:8px;box-shadow:0 10px 30px rgba(31,42,68,.18)}
+  .screen{width:375px;height:720px;background:#f7f9fd;border-radius:23px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+  .sbar{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:11px;color:#5d6b85}
+  .sbar .g{letter-spacing:2px;font-size:9px}
+  .nav{height:43px;flex:none;display:flex;align-items:center;padding:0 14px;background:#fff;border-bottom:1px solid var(--line);position:relative;font-size:16px;font-weight:700}
+  .nav .bk{width:30px;font-size:16px;color:#7b879c;font-weight:400}
+  .nav .tt{flex:1;text-align:center;margin-left:-30px}
+  .nav .ac{position:absolute;right:14px;font-size:13px;color:var(--blue);font-weight:600}
+  .content{flex:1;padding:14px;overflow:hidden;display:flex;flex-direction:column;min-height:0;position:relative}
+  .tabs{height:50px;flex:none;background:#fff;border-top:1px solid var(--line);display:flex}
+  .tabs div{flex:1;display:flex;align-items:center;justify-content:center;font-size:12px;color:#9aa5bb}
+  .tabs div.on{color:var(--blue);font-weight:700}
+
+  .btn{height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:600}
+  .b-primary{background:var(--blue);color:#fff;box-shadow:0 6px 14px rgba(59,110,245,.24)}
+  .b-ghost{background:#fff;color:var(--blue);border:1px solid #c9d6f7}
+  .b-plain{background:#eef1f7;color:var(--sub)}
+  .b-green{background:var(--green);color:#fff}
+  .b-red{background:#fff;color:var(--red);border:1px solid #f3c4c6}
+  .footbar{flex:none;padding:10px 14px 14px;background:#fff;border-top:1px solid var(--line);display:flex;gap:10px}
+  .footbar .btn{flex:1}
+  .hint{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 2px 0}
+  .cell-group{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;box-shadow:var(--shadow);margin-bottom:12px}
+  .cell{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .cell:last-child{border-bottom:0}
+  .cell .v{margin-left:auto;color:var(--sub);font-size:13px;display:flex;align-items:center;gap:6px}
+  .ar{color:#c2cadb}
+  .tag{font-size:11px;border-radius:999px;padding:2px 9px;font-weight:600;display:inline-block}
+  .t-warn{color:#a75f10;background:var(--orange-soft)}
+  .t-plain{color:var(--sub);background:#f0f3f9}
+  .t-green{color:var(--green);background:var(--green-soft)}
+  .t-purple{color:var(--purple);background:var(--purple-soft)}
+  .t-blue{color:var(--blue);background:var(--blue-soft)}
+
+  /* 首页 */
+  .kid{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .kid .av{width:32px;height:32px;border-radius:10px;background:linear-gradient(150deg,#7a5cf0,#9b85ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .kid b{font-size:14px}
+  .kid span{font-size:11px;color:var(--sub)}
+  .stat{display:flex;gap:8px;margin-bottom:12px}
+  .stat div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:20px;line-height:1.2}
+  .stat span{font-size:11px;color:var(--sub)}
+  .stat .due b{color:var(--orange)}
+  .stat .ok b{color:var(--green)}
+  .tabline{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .tabline div{padding:8px 2px;font-size:13.5px;color:var(--sub);border-bottom:2px solid transparent}
+  .tabline div.on{color:var(--ink);font-weight:700;border-bottom-color:var(--purple)}
+  .filters{display:flex;gap:8px;margin-bottom:10px;overflow:hidden}
+  .filters div{padding:4px 12px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;background:#fff;color:var(--sub);flex:none}
+  .filters div.on{border-color:var(--purple);background:var(--purple-soft);color:var(--purple);font-weight:600}
+  .filters .search{margin-left:auto;color:#9aa5bb}
+
+  .mcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .mcard .top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .mcard .stem{font-size:13.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .mcard .thumb{width:44px;height:44px;border-radius:8px;background:linear-gradient(150deg,#eef1f7,#dfe5ef);border:1px solid var(--line);margin-right:10px;flex:none;display:flex;align-items:center;justify-content:center;font-size:10px;color:#9aa5bb}
+  .mcard .meta{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:#9aa5bb}
+  .mcard .meta .due{color:var(--orange);font-weight:600}
+  .mcard .meta .ok{color:var(--green);font-weight:600}
+  .mcard .meta .redo{margin-left:auto;color:var(--blue);font-weight:600;font-size:12px}
+  .fab{position:absolute;right:18px;bottom:18px;width:132px;height:46px;border-radius:23px;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;box-shadow:0 12px 26px rgba(122,92,240,.3)}
+
+  /* 录入 */
+  .imgs{display:flex;gap:10px;margin-bottom:14px}
+  .imgs .img{width:88px;height:88px;border-radius:12px;background:linear-gradient(150deg,#eef1f7,#dfe5ef);border:1px solid var(--line);position:relative}
+  .imgs .img span{position:absolute;right:-4px;top:-4px;width:18px;height:18px;border-radius:50%;background:#22293a;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+  .imgs .add{width:88px;height:88px;border:1px dashed #c6d0e3;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9aa5bb;background:#fbfcff;font-size:10px}
+  .imgs .add b{font-size:20px;line-height:1;margin-bottom:4px}
+  .field{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:13.5px;color:var(--c-ink,#1f2a44)}
+  .field.ph{color:#aab4c8}
+  .field.area{min-height:76px;line-height:1.6}
+  .row2{display:flex;gap:10px}
+  .row2 .field{flex:1}
+  .glabel{font-size:11.5px;color:var(--sub);margin:2px 0 7px 4px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chips div{padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;color:var(--sub)}
+  .chips div.on{border-color:var(--purple);background:var(--purple-soft);color:var(--purple);font-weight:600}
+  .chips .add{border-style:dashed;color:#9aa5bb}
+
+  /* 详情 */
+  .photo{height:190px;border-radius:14px;background:linear-gradient(150deg,#eef1f7,#dfe5ef);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:#9aa5bb;font-size:12px;margin-bottom:12px;position:relative}
+  .photo .idx{position:absolute;right:10px;bottom:10px;background:rgba(31,42,68,.55);color:#fff;font-size:10px;border-radius:999px;padding:1px 8px}
+  .stem{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7;margin-bottom:10px}
+  .fold{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+  .fold .fh{display:flex;align-items:center;padding:12px 14px;font-size:13px;color:var(--sub)}
+  .fold .fh .ar{margin-left:auto}
+  .fold .fb{padding:0 14px 12px;font-size:13.5px;color:var(--ink)}
+  .answerbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .answerbox .k{font-size:11.5px;color:var(--sub)}
+  .answerbox .v{margin-top:4px;font-size:15px;font-weight:700}
+  .judge{display:flex;gap:10px;margin-top:6px}
+  .judge .btn{flex:1;height:48px}
+  .history{font-size:11.5px;color:var(--sub);margin-top:10px}
+  .history div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+
+  .emptybox{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 30px}
+  .emptybox .ic{width:66px;height:66px;border-radius:20px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:26px;color:#b9c4da;margin-bottom:14px}
+  .emptybox b{font-size:15.5px}
+  .emptybox p{font-size:12.5px;color:var(--sub);line-height:1.8;margin:8px 0 0}
+  .emptybox .btn{margin-top:18px;width:200px}
+
+  footer{margin:50px 0 40px;padding-top:16px;border-top:1px solid var(--line);color:#96a0b5;font-size:12px;line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>M2 界面设计 · 错题本</h1>
+    <p>依据 <b>规划-v2\M2-错题本.md</b> 与 <b>docs\M2-开工方案.md</b>；只做 P0（手动录入），识别与导出不画。</p>
+    <p>7 屏：列表两种状态、录入、详情、已掌握、错因标签、空态。</p>
+    <div class="tags"><span>P0 手动录入</span><span>1–3 张图</span><span>错因标签</span><span>重做自评</span><span>7 屏</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="sec-head"><span class="no">01</span><h2>错题本首页</h2><span class="desc">tabBar 第 3 项</span></div>
+  <p class="sec-note">顶部三个数：共 N 道、可重做 M 道、已掌握 K 道。tab 三档，筛选一行，右下角固定录入按钮。</p>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">01 错题本<span>待重做</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="kid"><span class="av">老</span><div><b>老大</b><br><span>七年级 · 上</span></div></div>
+          <div class="stat">
+            <div><b>12</b><span>共 12 道</span></div>
+            <div class="due"><b>5</b><span>可重做</span></div>
+            <div class="ok"><b>7</b><span>已掌握</span></div>
+          </div>
+          <div class="tabline"><div class="on">待重做</div><div>已掌握</div><div>全部</div></div>
+          <div class="filters"><div class="on">全部学科</div><div>错因</div><div class="search">搜索</div></div>
+
+          <div class="mcard">
+            <div class="top"><span class="tag t-purple">数学</span><span class="tag t-plain" style="background:#f0f3f9">计算失误</span></div>
+            <div style="display:flex"><div class="thumb">图</div><div class="stem">计算：3x + 5 = 20，求 x 的值，并写出检验过程。</div></div>
+            <div class="meta"><span class="due">可重做</span><span>11-26 录入</span><span class="redo">重做 ›</span></div>
+          </div>
+
+          <div class="mcard">
+            <div class="top"><span class="tag t-blue">英语</span><span class="tag t-plain">审题偏差</span></div>
+            <div class="stem">用括号内词的适当形式填空：He ______ (go) to school by bike every day.</div>
+            <div class="meta"><span>3 天后</span><span>11-25 录入</span><span class="redo">重做 ›</span></div>
+          </div>
+
+          <div class="fab">＋ 录入错题</div>
+        </div>
+        <div class="tabs"><div>首页</div><div>听写</div><div class="on">错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">卡片只放必要信息：学科、错因、题目首行或首图、到期状态、录入日期。未到期显示「3 天后」，到期显示橙色「可重做」。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">02 错题本<span>已掌握</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="kid"><span class="av">老</span><div><b>老大</b><br><span>七年级 · 上</span></div></div>
+          <div class="stat">
+            <div><b>12</b><span>共 12 道</span></div>
+            <div class="due"><b>5</b><span>可重做</span></div>
+            <div class="ok"><b>7</b><span>已掌握</span></div>
+          </div>
+          <div class="tabline"><div>待重做</div><div class="on">已掌握</div><div>全部</div></div>
+          <div class="filters"><div class="on">全部学科</div><div>错因</div><div class="search">搜索</div></div>
+
+          <div class="mcard">
+            <div class="top"><span class="tag t-blue">英语</span><span class="tag t-green">已掌握</span></div>
+            <div class="stem">选择正确的介词：The book is ______ the desk.</div>
+            <div class="meta"><span class="ok">已掌握</span><span>11-20 录入</span><span class="redo">再练 ›</span></div>
+          </div>
+
+          <div class="mcard">
+            <div class="top"><span class="tag t-purple">数学</span><span class="tag t-green">已掌握</span></div>
+            <div class="stem">解方程：2(x - 3) = 10。</div>
+            <div class="meta"><span class="ok">已掌握</span><span>11-18 录入</span><span class="redo">再练 ›</span></div>
+          </div>
+        </div>
+        <div class="tabs"><div>首页</div><div>听写</div><div class="on">错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">已掌握的卡片不显示到期，右侧按钮变成「再练」，点了回到待重做、立即可做。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">03 录入<span>图片 + 表单</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">录入错题</span></div>
+        <div class="content">
+          <div class="imgs">
+            <div class="img"><span>×</span></div>
+            <div class="img"><span>×</span></div>
+            <div class="add"><b>+</b>拍照 / 相册</div>
+          </div>
+
+          <div class="glabel">学科</div>
+          <div class="chips">
+            <div class="on">数学</div><div>语文</div><div>英语</div><div>物理</div><div>化学</div><div>更多</div>
+          </div>
+
+          <div class="field area ph">题目文字，可留空</div>
+          <div class="row2">
+            <div class="field">我的写法</div>
+            <div class="field">正确写法</div>
+          </div>
+
+          <div class="glabel">错因（必选）</div>
+          <div class="chips">
+            <div>概念不清</div><div class="on">计算失误</div><div>审题偏差</div>
+            <div>方法不会</div><div>粗心漏步</div><div>其他</div>
+          </div>
+
+          <div class="field ph">给孩子的提示，可留空</div>
+        </div>
+        <div class="footbar"><div class="btn b-primary">保存</div></div>
+      </div></div>
+      <p class="note">最多 3 张，可拍照或相册；<b>题目文字、我的写法、正确写法都能空</b>，错因必选。图片右上角 × 删除，点图可放大。</p>
+    </div>
+
+  </div>
+
+  <div class="sec-head"><span class="no">02</span><h2>详情与重做</h2><span class="desc">验收第 2、3 条落在这里</span></div>
+  <p class="sec-note">「当时写的」默认折叠，想看得点开；提示和正确写法都要主动点。自评只有两个按钮，不做打分。</p>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">04 详情<span>待重做</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">错题</span><span class="ac">编辑</span></div>
+        <div class="content">
+          <div class="photo">题目图片<span class="idx">1 / 2</span></div>
+          <div class="stem">计算：3x + 5 = 20，求 x 的值，并写出检验过程。</div>
+          <div class="top" style="display:flex;gap:8px;margin-bottom:10px">
+            <span class="tag t-purple">数学</span><span class="tag t-plain">计算失误</span>
+            <span class="tag t-warn">可重做</span>
+          </div>
+
+          <div class="fold">
+            <div class="fh">当时写的<span class="ar">›</span></div>
+          </div>
+
+          <div class="judge">
+            <div class="btn b-ghost">看提示</div>
+            <div class="btn b-plain">看正确写法</div>
+          </div>
+
+          <div class="history">
+            <div><span>11-26</span><span>没做对</span></div>
+            <div><span>11-22</span><span>做对了</span></div>
+          </div>
+        </div>
+        <div class="footbar">
+          <div class="btn b-red">没做对</div>
+          <div class="btn b-green">我做对了</div>
+        </div>
+      </div></div>
+      <p class="note">两个自评按钮常驻底部，孩子点完立刻写记录并提示下次可重做时间（3 天 / 7 天 / 已掌握）。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">05 详情<span>已掌握</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">错题</span><span class="ac">编辑</span></div>
+        <div class="content">
+          <div class="photo">题目图片<span class="idx">1 / 1</span></div>
+          <div class="stem">用括号内词的适当形式填空：He ______ (go) to school by bike every day.</div>
+          <div style="display:flex;gap:8px;margin-bottom:10px">
+            <span class="tag t-blue">英语</span><span class="tag t-plain">审题偏差</span>
+            <span class="tag t-green">已掌握</span>
+          </div>
+
+          <div class="answerbox">
+            <div class="k">正确写法</div>
+            <div class="v">goes</div>
+          </div>
+
+          <div class="history">
+            <div><span>11-24</span><span>做对了（第 2 次）</span></div>
+            <div><span>11-21</span><span>做对了（第 1 次）</span></div>
+            <div><span>11-18</span><span>没做对</span></div>
+          </div>
+        </div>
+        <div class="footbar">
+          <div class="btn b-plain">删除</div>
+          <div class="btn b-primary">再练</div>
+        </div>
+      </div></div>
+      <p class="note">已掌握时不再显示自评按钮，换成「再练」；删除走二次确认，会一并清掉图片。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">06 错因标签<span>我的 → 错因标签</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">错因标签</span></div>
+        <div class="content">
+          <div class="cell-group">
+            <div class="cell"><span>概念不清</span><span class="v">改<span class="ar">›</span></span></div>
+            <div class="cell"><span>计算失误</span><span class="v">改<span class="ar">›</span></span></div>
+            <div class="cell"><span>审题偏差</span><span class="v">改<span class="ar">›</span></span></div>
+            <div class="cell"><span>方法不会</span><span class="v">改<span class="ar">›</span></span></div>
+            <div class="cell"><span>粗心漏步</span><span class="v">改<span class="ar">›</span></span></div>
+            <div class="cell"><span>其他</span><span class="v">改<span class="ar">›</span></span></div>
+          </div>
+          <div class="cell-group" style="text-align:center;padding:14px;color:#3b6ef5;font-weight:600;font-size:13.5px">＋ 新增标签</div>
+          <p class="hint">改名只影响以后录入时选的标签，已经存下的错题保持原样。</p>
+        </div>
+      </div></div>
+      <p class="note">六个默认标签在第一次打开时自动建好；新增和改名都在这里，不做删除，避免旧题指向空标签。</p>
+    </div>
+
+  </div>
+
+  <div class="sec-head"><span class="no">03</span><h2>空状态与取舍</h2><span class="desc">没有错题时</span></div>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">07 空状态<span>还没有错题</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="emptybox">
+            <div class="ic">＋</div>
+            <b>还没有错题</b>
+            <p>作业、试卷上做错的题拍下来，<br>标上错因，到期再重做一遍。</p>
+            <div class="btn b-primary">录入第一道</div>
+          </div>
+        </div>
+        <div class="tabs"><div>首页</div><div>听写</div><div class="on">错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">空状态给一个明确动作，不放假入口；搜索/筛选无结果时用「没有符合条件的错题」一行字，不加按钮。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">这版的取舍</div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)">
+        <div class="cell"><span>列表</span><span class="v" style="text-align:right">一张卡一道题，不做图片墙</span></div>
+        <div class="cell"><span>录入</span><span class="v" style="text-align:right">图片在上、表单在下，一屏能填完</span></div>
+        <div class="cell"><span>自评</span><span class="v" style="text-align:right">只有对/错两个按钮，不打分、不评级</span></div>
+        <div class="cell"><span>提示</span><span class="v" style="text-align:right">默认收起，必须点开才看得到</span></div>
+        <div class="cell"><span>没画</span><span class="v" style="text-align:right">识别、导出、推送、变式题、掌握度评级</span></div>
+        <div class="cell"><span>待确认</span><span class="v" style="text-align:right">列表默认排序、标签改名是否回写旧题</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    M2 界面设计 · 2026-11-27 · 7 屏 · 只覆盖 P0 手动录入；拍照识别（P1）与导出（P2）未画。<br>
+    色值：主蓝 #3b6ef5、错题本主色紫 #7a5cf0、通过绿 #18a978；卡片圆角 28rpx、按钮 88rpx。
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[
+  {
+    "subject": "en",
+    "edition": "外研版",
+    "grade": 7,
+    "term": "上",
+    "unit": "Module 1",
+    "lesson": "Unit 1",
+    "order": 1,
+    "text": "hello",
+    "phonetic": "/həˈləʊ/",
+    "meaning": "你好",
+    "sentence": "Hello, everyone.",
+    "answers": [],
+    "hint": "h _ l l o",
+    "audio": ""
+  },
+  {
+    "subject": "zh",
+    "edition": "人教部编版",
+    "grade": 4,
+    "term": "上",
+    "unit": "第一单元",
+    "lesson": "观潮",
+    "order": 1,
+    "text": "词语示例",
+    "pinyin": "cí yǔ shì lì",
+    "hint": ""
+  }
+]

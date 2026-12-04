@@ -1,0 +1,19 @@
+{
+  "name": "家庭学习",
+  "appid": "wx56082d02afd43296",
+  "description": "一台手机上家长和孩子共用的学习工具",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "vueVersion": "3",
+  "mp-weixin": {
+    "appid": "wx56082d02afd43296",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "lazyCodeLoading": "requiredComponents"
+  }
+}

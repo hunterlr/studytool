@@ -1,0 +1,417 @@
+[
+  {
+    "subject": "en", "grade": 7, "term": "上", "unit": "时态", "category": "语法卡", "order": 1,
+    "title": "一般现在时",
+    "summary": "表示经常发生的动作或状态，第三人称单数动词加 s / es。",
+    "keywords": ["一般现在时", "三单", "often", "every day"],
+    "body": [
+      { "type": "text", "text": "肯定：主语 + 动词原形；主语是 he / she / it 时动词加 s / es。否定和疑问用 do / does。" },
+      { "type": "list", "items": ["I get up at six every day.", "She gets up at six every day.", "He doesn’t like milk."] },
+      { "type": "text", "text": "易错：does 后面动词要还原，不能说 She does likes。" }
+    ]
+  },
+  {
+    "subject": "en", "grade": 7, "term": "上", "unit": "时态", "category": "语法卡", "order": 2,
+    "title": "现在进行时",
+    "summary": "am / is / are + 动词 ing，表示此刻正在做的事。",
+    "keywords": ["现在进行时", "now", "look", "listen"],
+    "body": [
+      { "type": "text", "text": "结构：am / is / are + 动词 ing。常和 now、look、listen 连用。" },
+      { "type": "list", "items": ["Look! The boys are playing football.", "I am doing my homework now."] },
+      { "type": "text", "text": "易错：like、know、want 这类表示状态或感觉的词一般不用进行时。" }
+    ]
+  },
+  {
+    "subject": "en", "grade": 7, "term": "上", "unit": "时态", "category": "语法卡", "order": 3,
+    "title": "一般过去时",
+    "summary": "动词用过去式，表示过去某个时间发生的事。",
+    "keywords": ["一般过去时", "yesterday", "last week", "过去式"],
+    "body": [
+      { "type": "text", "text": "规则动词加 ed；不规则动词要单独记，如 go → went、see → saw。否定和疑问用 did。" },
+      { "type": "list", "items": ["I visited my grandma yesterday.", "Did you finish your homework?"] },
+      { "type": "text", "text": "易错：did 后面动词还原，不能说 Did you finished。" }
+    ]
+  },
+  {
+    "subject": "en", "grade": 7, "term": "上", "unit": "时态", "category": "汇总表", "order": 4,
+    "title": "三种时态对照表",
+    "summary": "一般现在时、现在进行时、一般过去时的结构和标志词。",
+    "keywords": ["时态", "对照表", "标志词"],
+    "body": [
+      { "type": "table", "header": ["时态", "结构", "标志词"], "rows": [["一般现在时", "动词原形 / 三单", "often, every day"], ["现在进行时", "am / is / are + ing", "now, look, listen"], ["一般过去时", "动词过去式", "yesterday, last week"]] },
+      { "type": "text", "text": "先看标志词，再定结构；没有标志词就看动作是经常、正在还是已经发生。" }
+    ]
+  },
+  {
+    "subject": "en", "grade": 7, "term": "上", "unit": "句型", "category": "语法卡", "order": 1,
+    "title": "be 动词用法",
+    "summary": "am / is / are 随主语变，否定加 not，疑问提到句首。",
+    "keywords": ["be 动词", "am", "is", "are"],
+    "body": [
+      { "type": "text", "text": "I 用 am，you / we / they 用 are，he / she / it 用 is。" },
+      { "type": "list", "items": ["I am a student.", "She is my sister.", "They are in Class Two."] },
+      { "type": "table", "header": ["主语", "be 动词"], "rows": [["I", "am"], ["he / she / it", "is"], ["you / we / they", "are"]] }
+    ]
+  },
+  {
+    "subject": "en", "grade": 7, "term": "上", "unit": "句型", "category": "语法卡", "order": 2,
+    "title": "There be 句型",
+    "summary": "表示某地有某物，be 动词跟最近的名词走。",
+    "keywords": ["there be", "就近原则", "某地有"],
+    "body": [
+      { "type": "text", "text": "There is + 单数 / 不可数；There are + 复数。有多个名词时，看离 be 最近的那个。" },
+      { "type": "list", "items": ["There is a book on the desk.", "There are two pens in the bag.", "There is a pen and two books."] },
+      { "type": "text", "text": "易错：There be 表示“有”，不能和 have 混用；不能说 There have a book。" }
+    ]
+  },
+  {
+    "subject": "en", "grade": 7, "term": "上", "unit": "句型", "category": "语法卡", "order": 3,
+    "title": "特殊疑问句",
+    "summary": "疑问词开头，后面接一般疑问句语序。",
+    "keywords": ["特殊疑问句", "what", "where", "how"],
+    "body": [
+      { "type": "text", "text": "结构：疑问词 + be / 助动词 + 主语 + 其他？答句不用 yes / no。" },
+      { "type": "table", "header": ["疑问词", "问什么", "例子"], "rows": [["what", "什么", "What is your name?"], ["where", "哪里", "Where are you from?"], ["who", "谁", "Who is that girl?"], ["how", "怎样", "How do you go to school?"]] }
+    ]
+  },
+  {
+    "subject": "en", "grade": 7, "term": "上", "unit": "词汇辨析", "category": "语法卡", "order": 1,
+    "title": "some 与 any",
+    "summary": "some 多用于肯定句，any 多用于否定句和疑问句。",
+    "keywords": ["some", "any", "肯定句", "否定句"],
+    "body": [
+      { "type": "text", "text": "some 用于肯定句；any 用于否定句和疑问句。表示请求、建议或希望对方肯定回答时，疑问句也用 some。" },
+      { "type": "list", "items": ["I have some apples.", "I don’t have any apples.", "Would you like some tea?"] }
+    ]
+  },
+  {
+    "subject": "en", "grade": 7, "term": "上", "unit": "词汇辨析", "category": "语法卡", "order": 2,
+    "title": "名词复数变化",
+    "summary": "一般加 s，以 s / x / ch / sh 结尾加 es，特殊变化单独记。",
+    "keywords": ["名词复数", "复数变化", "es"],
+    "body": [
+      { "type": "table", "header": ["情况", "变法", "例子"], "rows": [["一般", "加 s", "book → books"], ["s / x / ch / sh 结尾", "加 es", "box → boxes"], ["辅音字母 + y 结尾", "y 变 i 加 es", "baby → babies"], ["不规则", "单独记", "child → children, man → men"]] },
+      { "type": "text", "text": "易错：photo、piano 直接加 s，不是加 es。" }
+    ]
+  },
+  {
+    "subject": "en", "grade": 7, "term": "上", "unit": "词汇辨析", "category": "汇总表", "order": 3,
+    "title": "人称代词对照表",
+    "summary": "主格、宾格、形容词性物主代词一张表看完。",
+    "keywords": ["人称代词", "主格", "宾格", "物主代词"],
+    "body": [
+      { "type": "table", "header": ["主格", "宾格", "形容词性物主代词"], "rows": [["I", "me", "my"], ["you", "you", "your"], ["he", "him", "his"], ["she", "her", "her"], ["it", "it", "its"], ["we", "us", "our"], ["they", "them", "their"]] },
+      { "type": "text", "text": "动词前用主格，动词或介词后用宾格，名词前用物主代词。" }
+    ]
+  },
+  {
+    "subject": "en", "grade": 7, "term": "上", "unit": "写作", "category": "方法卡", "order": 1,
+    "title": "英语书信格式",
+    "summary": "称呼、正文、结尾、署名四段，位置固定。",
+    "keywords": ["书信", "写作格式", "Dear"],
+    "body": [
+      { "type": "list", "items": ["称呼：Dear Tom,（顶格，逗号）", "正文：每段开头空两格，先问候再写事", "结尾：Best wishes, / Yours,", "署名：Li Hua（右下角）"] },
+      { "type": "text", "text": "易错：英文书信不用“此致敬礼”，结尾语和署名要分两行。" }
+    ]
+  },
+  {
+    "subject": "en", "grade": 7, "term": "上", "unit": "写作", "category": "方法卡", "order": 2,
+    "title": "自我介绍模板",
+    "summary": "姓名、年龄、学校、爱好、家庭五句成篇。",
+    "keywords": ["自我介绍", "写作模板", "My name"],
+    "body": [
+      { "type": "list", "items": ["My name is Li Hua.", "I am thirteen years old.", "I study at No. 1 Middle School.", "I like playing basketball and reading.", "There are four people in my family."] },
+      { "type": "text", "text": "顺序：先身份，再爱好，最后家庭；每句一个信息，不堆长句。" }
+    ]
+  },
+
+  {
+    "subject": "zh", "grade": 7, "term": "上", "unit": "文言实词", "category": "知识卡", "order": 1,
+    "title": "古今异义速查",
+    "summary": "同一个词，古义和今义不一样，翻译时按古义。",
+    "keywords": ["古今异义", "文言实词", "翻译"],
+    "body": [
+      { "type": "table", "header": ["词", "古义", "今义"], "rows": [["儿女", "子侄辈", "儿子和女儿"], ["因", "趁、乘", "因为"], ["去", "离开", "前往"], ["顾", "回头看", "照顾"]] },
+      { "type": "text", "text": "判断方法：先看句子语境，再用古义代入，读得通才是对的。" }
+    ]
+  },
+  {
+    "subject": "zh", "grade": 7, "term": "上", "unit": "文言实词", "category": "知识卡", "order": 2,
+    "title": "通假字速查",
+    "summary": "古人写字借用同音字，按本字的意思讲。",
+    "keywords": ["通假字", "文言文", "本字"],
+    "body": [
+      { "type": "table", "header": ["通假字", "本字", "意思"], "rows": [["说", "悦", "愉快"], ["有", "又", "再、又"], ["亡", "无", "没有"], ["不", "否", "吗"]] },
+      { "type": "text", "text": "答题写“同某，意思是……”，不要只写一个同音字。" }
+    ]
+  },
+  {
+    "subject": "zh", "grade": 7, "term": "上", "unit": "阅读方法", "category": "方法卡", "order": 1,
+    "title": "赏析句子的答题公式",
+    "summary": "手法 → 画面 → 感情，三步答完整。",
+    "keywords": ["赏析句子", "修辞", "答题公式"],
+    "body": [
+      { "type": "text", "text": "第一步指出手法（比喻、拟人、排比、夸张），第二步写出这句话描绘的画面，第三步落到表达的感情。" },
+      { "type": "list", "items": ["手法：用了什么修辞或描写方法。", "画面：把句子翻译成一幅能看见的画。", "感情：喜爱、赞美、思念、惋惜。"] },
+      { "type": "text", "text": "只写“生动形象”不给分，要写出具体生动在哪。" }
+    ]
+  },
+  {
+    "subject": "zh", "grade": 7, "term": "上", "unit": "阅读方法", "category": "方法卡", "order": 2,
+    "title": "概括段意三步法",
+    "summary": "找中心句、合并同类、按“谁 + 做什么”压缩。",
+    "keywords": ["概括段意", "中心句", "阅读方法"],
+    "body": [
+      { "type": "list", "items": ["先看段首、段尾有没有中心句。", "没有就合并同类内容，删掉例子和描写。", "压成“谁 + 做什么 + 结果”一句话。"] },
+      { "type": "text", "text": "字数控制在题目要求内，不抄原句，不改人称。" }
+    ]
+  },
+  {
+    "subject": "zh", "grade": 7, "term": "上", "unit": "阅读方法", "category": "方法卡", "order": 3,
+    "title": "记叙文六要素",
+    "summary": "时间、地点、人物、起因、经过、结果。",
+    "keywords": ["记叙文", "六要素", "概括内容"],
+    "body": [
+      { "type": "text", "text": "读记叙文先圈六要素，再用“什么时间、谁、在哪里、因为什么、做了什么、结果怎样”串起来。" },
+      { "type": "table", "header": ["要素", "在文中怎么找"], "rows": [["时间地点", "开头的时间词、地点词"], ["人物", "谁做了主要的事"], ["起因", "为什么做"], ["经过", "做了什么，分几步"], ["结果", "最后怎么样"]] }
+    ]
+  },
+  {
+    "subject": "zh", "grade": 7, "term": "上", "unit": "作文", "category": "素材卡", "order": 1,
+    "title": "开头结尾示例",
+    "summary": "开头三种起法，结尾三种收法，可直接改用。",
+    "keywords": ["作文开头", "作文结尾", "素材"],
+    "body": [
+      { "type": "list", "items": ["开头·场景：那天的风很轻，蝉在树上叫个不停。", "开头·悬念：如果不是那件事，我可能一直不知道。", "开头·对比：以前我怕黑，现在却敢一个人走夜路。", "结尾·呼应：风还是那天的风，我却不再是那天的我。", "结尾·点题：原来，成长就藏在那一件小事里。"] },
+      { "type": "text", "text": "开头别写“在我的记忆里”这种套话，直接给画面。" }
+    ]
+  },
+  {
+    "subject": "zh", "grade": 7, "term": "上", "unit": "作文", "category": "方法卡", "order": 2,
+    "title": "细节描写三招",
+    "summary": "动作放慢、五官打开、心里话说出来。",
+    "keywords": ["细节描写", "动作", "心理"],
+    "body": [
+      { "type": "list", "items": ["动作放慢：把“他跑过去”拆成三步。", "五官打开：看到什么颜色，听到什么声音。", "心里话说出来：当时最想说什么，又没说。"] },
+      { "type": "text", "text": "细节只写一个瞬间，别从头到尾都写细。" }
+    ]
+  },
+  {
+    "subject": "zh", "grade": 7, "term": "上", "unit": "作文", "category": "方法卡", "order": 3,
+    "title": "记事作文结构",
+    "summary": "起因短、经过长、结果收，中间设一个转折。",
+    "keywords": ["记事作文", "结构", "转折"],
+    "body": [
+      { "type": "table", "header": ["部分", "占篇幅", "写什么"], "rows": [["开头", "一成", "交代时间地点和起因"], ["经过", "七成", "分两步写，中间放一个转折"], ["结尾", "两成", "写结果和感受"]] },
+      { "type": "text", "text": "转折是文章的看点：本以为……，结果……。" }
+    ]
+  },
+
+  {
+    "subject": "ma", "grade": 7, "term": "上", "unit": "有理数", "category": "知识卡", "order": 1,
+    "title": "数轴三要素",
+    "summary": "原点、正方向、单位长度，缺一不可。",
+    "keywords": ["数轴", "原点", "正方向", "单位长度"],
+    "body": [
+      { "type": "text", "text": "数轴是一条规定了原点、正方向和单位长度的直线。右边的数总比左边的大。" },
+      { "type": "text", "text": "易错：单位长度要一致，不能前松后紧；原点不一定是 0 的位置以外的点。" }
+    ]
+  },
+  {
+    "subject": "ma", "grade": 7, "term": "上", "unit": "有理数", "category": "知识卡", "order": 2,
+    "title": "绝对值",
+    "summary": "数轴上到原点的距离，永远非负。",
+    "keywords": ["绝对值", "非负", "距离"],
+    "body": [
+      { "type": "text", "text": "|a| 表示 a 到原点的距离。正数的绝对值是它本身，负数的绝对值是它的相反数，0 的绝对值是 0。" },
+      { "type": "table", "header": ["a", "|a|"], "rows": [["3", "3"], ["-5", "5"], ["0", "0"]] },
+      { "type": "text", "text": "易错：|-5| 不是 -5；绝对值符号先去，再算外面的负号。" }
+    ]
+  },
+  {
+    "subject": "ma", "grade": 7, "term": "上", "unit": "有理数", "category": "汇总表", "order": 3,
+    "title": "有理数加减法则",
+    "summary": "同号相加、异号相减，减法转加法。",
+    "keywords": ["有理数", "加法", "减法", "符号"],
+    "body": [
+      { "type": "table", "header": ["情况", "法则"], "rows": [["同号相加", "取相同符号，绝对值相加"], ["异号相加", "取绝对值大的符号，绝对值相减"], ["互为相反数", "和为 0"], ["减法", "减去一个数等于加上它的相反数"]] },
+      { "type": "text", "text": "易错：-3 - (-5) = -3 + 5 = 2，两个负号要一起处理。" }
+    ]
+  },
+  {
+    "subject": "ma", "grade": 7, "term": "上", "unit": "整式", "category": "知识卡", "order": 1,
+    "title": "同类项",
+    "summary": "字母相同、相同字母的指数也相同。",
+    "keywords": ["同类项", "系数", "合并"],
+    "body": [
+      { "type": "text", "text": "2x²y 与 -5x²y 是同类项；2x²y 与 2xy² 不是。常数项也是同类项。" },
+      { "type": "text", "text": "合并时只把系数相加，字母和指数不变。" }
+    ]
+  },
+  {
+    "subject": "ma", "grade": 7, "term": "上", "unit": "整式", "category": "方法卡", "order": 2,
+    "title": "去括号",
+    "summary": "括号前是负号，括号里每一项都变号。",
+    "keywords": ["去括号", "变号", "括号"],
+    "body": [
+      { "type": "text", "text": "括号前是“+”，去掉括号各项不变号；括号前是“-”，去掉括号各项都变号。" },
+      { "type": "list", "items": ["a + (b - c) = a + b - c", "a - (b - c) = a - b + c"] },
+      { "type": "text", "text": "易错：只变第一项，忘了后面每一项都要变。" }
+    ]
+  },
+  {
+    "subject": "ma", "grade": 7, "term": "上", "unit": "整式", "category": "汇总表", "order": 3,
+    "title": "整式加减步骤",
+    "summary": "去括号 → 找同类项 → 合并。",
+    "keywords": ["整式加减", "步骤", "合并同类项"],
+    "body": [
+      { "type": "table", "header": ["步骤", "做什么"], "rows": [["1", "去括号，注意符号"], ["2", "用不同标记圈出同类项"], ["3", "系数相加，字母不变"], ["4", "按某个字母降幂排列"]] },
+      { "type": "text", "text": "结果要化到最简，不能留没合并的同类项。" }
+    ]
+  },
+  {
+    "subject": "ma", "grade": 7, "term": "上", "unit": "方程", "category": "方法卡", "order": 1,
+    "title": "一元一次方程解法",
+    "summary": "去分母、去括号、移项、合并、系数化 1。",
+    "keywords": ["一元一次方程", "解法", "移项"],
+    "body": [
+      { "type": "list", "items": ["去分母：两边乘各分母的最小公倍数。", "去括号：注意负号变号。", "移项：过等号变号。", "合并同类项。", "系数化 1：两边除以未知数的系数。"] },
+      { "type": "text", "text": "易错：移项不变号；去分母时漏乘不含分母的项。" }
+    ]
+  },
+  {
+    "subject": "ma", "grade": 7, "term": "上", "unit": "方程", "category": "方法卡", "order": 2,
+    "title": "列方程解应用题",
+    "summary": "设未知数 → 找等量关系 → 列方程 → 检验。",
+    "keywords": ["应用题", "等量关系", "列方程"],
+    "body": [
+      { "type": "text", "text": "先读两遍题，圈出“共、多、少、倍、正好”这些词，它们附近就是等量关系。" },
+      { "type": "table", "header": ["题型", "常见等量关系"], "rows": [["行程", "路程 = 速度 × 时间"], ["工程", "工作总量 = 效率 × 时间"], ["销售", "利润 = 售价 - 成本"]] },
+      { "type": "text", "text": "解完把结果代回原题，看是否符合实际（人数不能是小数）。" }
+    ]
+  },
+
+  {
+    "subject": "zh", "grade": 4, "term": "上", "unit": "阅读方法", "category": "方法卡", "order": 1,
+    "title": "概括主要内容",
+    "summary": "谁 + 在什么情况下 + 做了什么 + 结果。",
+    "keywords": ["概括主要内容", "记叙文", "四要素"],
+    "body": [
+      { "type": "text", "text": "先找主要人物，再找他做了什么，最后看结果，用一句话连起来。" },
+      { "type": "list", "items": ["谁：主要人物，不是配角。", "做了什么：最关键的一件事。", "结果：最后怎么样了。"] },
+      { "type": "text", "text": "不要把每段都抄一遍，也不要有“这篇文章写了”这种废话开头。" }
+    ]
+  },
+  {
+    "subject": "zh", "grade": 4, "term": "上", "unit": "阅读方法", "category": "方法卡", "order": 2,
+    "title": "体会句子情感",
+    "summary": "抓关键词，想画面，说心情。",
+    "keywords": ["体会情感", "关键词", "阅读"],
+    "body": [
+      { "type": "list", "items": ["圈出句子里最有感觉的词。", "想想这句话的画面。", "用“这句话写出了……，表达了……”回答。"] },
+      { "type": "text", "text": "常考情感：喜爱、赞美、思念、难过、着急、后悔。" }
+    ]
+  },
+  {
+    "subject": "zh", "grade": 4, "term": "上", "unit": "作文", "category": "方法卡", "order": 1,
+    "title": "观察日记",
+    "summary": "连续几天看同一个东西，写变化不写流水账。",
+    "keywords": ["观察日记", "连续性", "变化"],
+    "body": [
+      { "type": "table", "header": ["天", "写什么"], "rows": [["第 1 天", "样子、颜色、大小"], ["第 3 天", "哪里变了"], ["第 5 天", "你的发现和心情"]] },
+      { "type": "text", "text": "每天只写一个变化，用数字和颜色词，别写“今天我又去看了”。" }
+    ]
+  },
+  {
+    "subject": "zh", "grade": 4, "term": "上", "unit": "作文", "category": "素材卡", "order": 2,
+    "title": "推荐一个好地方",
+    "summary": "位置 + 两三个理由 + 邀请，理由要具体。",
+    "keywords": ["推荐", "写地方", "理由"],
+    "body": [
+      { "type": "list", "items": ["开头：我推荐的是……，它在……。", "理由一：景美，写颜色和声音。", "理由二：好玩或好吃，写一件小事。", "结尾：来吧，你一定不会失望。"] },
+      { "type": "text", "text": "理由不要写“很好玩”三个字就完，要写在那玩什么、怎么玩。" }
+    ]
+  },
+
+  {
+    "subject": "ma", "grade": 4, "term": "上", "unit": "大数", "category": "汇总表", "order": 1,
+    "title": "数位顺序表",
+    "summary": "个、十、百、千、万……每级四位，满十进一。",
+    "keywords": ["数位", "数级", "万级", "亿级"],
+    "body": [
+      { "type": "table", "header": ["数级", "数位"], "rows": [["个级", "个、十、百、千"], ["万级", "万、十万、百万、千万"], ["亿级", "亿、十亿、百亿、千亿"]] },
+      { "type": "text", "text": "读数从高位起，每级末尾的 0 不读，中间连续几个 0 只读一个。" }
+    ]
+  },
+  {
+    "subject": "ma", "grade": 4, "term": "上", "unit": "大数", "category": "方法卡", "order": 2,
+    "title": "大数改写与近似数",
+    "summary": "整万整亿直接改写，求近似数看后一位。",
+    "keywords": ["改写", "近似数", "四舍五入"],
+    "body": [
+      { "type": "list", "items": ["改写成万：去掉末尾 4 个 0，加“万”字。", "改写成亿：去掉末尾 8 个 0，加“亿”字。", "求近似数：看省略部分最高位，满 5 进 1。"] },
+      { "type": "text", "text": "易错：改写用“=”，求近似数用“≈”，两个符号不能混。" }
+    ]
+  },
+  {
+    "subject": "ma", "grade": 4, "term": "上", "unit": "面积", "category": "汇总表", "order": 1,
+    "title": "面积单位换算",
+    "summary": "相邻两个面积单位之间的进率是 100。",
+    "keywords": ["面积单位", "换算", "平方米"],
+    "body": [
+      { "type": "table", "header": ["单位", "换算"], "rows": [["1 平方米", "100 平方分米"], ["1 平方分米", "100 平方厘米"], ["1 公顷", "10000 平方米"], ["1 平方千米", "100 公顷"]] },
+      { "type": "text", "text": "易错：长度单位进率是 10，面积单位是 100，别混。" }
+    ]
+  },
+  {
+    "subject": "ma", "grade": 4, "term": "上", "unit": "面积", "category": "知识卡", "order": 2,
+    "title": "长方形与正方形面积",
+    "summary": "长方形 = 长 × 宽，正方形 = 边长 × 边长。",
+    "keywords": ["长方形面积", "正方形面积", "周长"],
+    "body": [
+      { "type": "text", "text": "长方形面积 = 长 × 宽；正方形面积 = 边长 × 边长。周长是四条边相加，别和面积混。" },
+      { "type": "table", "header": ["图形", "面积", "周长"], "rows": [["长方形", "长 × 宽", "(长 + 宽) × 2"], ["正方形", "边长 × 边长", "边长 × 4"]] }
+    ]
+  },
+
+  {
+    "subject": "en", "grade": 4, "term": "上", "unit": "词汇", "category": "知识卡", "order": 1,
+    "title": "家庭成员词汇",
+    "summary": "father、mother、brother、sister 等一家的称呼。",
+    "keywords": ["家庭成员", "father", "mother", "family"],
+    "body": [
+      { "type": "table", "header": ["英语", "中文"], "rows": [["father / dad", "爸爸"], ["mother / mum", "妈妈"], ["brother", "兄弟"], ["sister", "姐妹"], ["grandpa", "爷爷、外公"], ["grandma", "奶奶、外婆"]] },
+      { "type": "text", "text": "易错：brother 不分哥哥弟弟，sister 不分姐姐妹妹。" }
+    ]
+  },
+  {
+    "subject": "en", "grade": 4, "term": "上", "unit": "词汇", "category": "汇总表", "order": 2,
+    "title": "天气词汇对照表",
+    "summary": "sunny、rainy、windy、cloudy、snowy 怎么用。",
+    "keywords": ["天气", "sunny", "rainy", "weather"],
+    "body": [
+      { "type": "table", "header": ["词", "意思", "例句"], "rows": [["sunny", "晴朗的", "It’s sunny today."], ["rainy", "下雨的", "It’s rainy in spring."], ["windy", "有风的", "It’s windy outside."], ["cloudy", "多云的", "It’s cloudy now."], ["snowy", "下雪的", "It’s snowy in winter."]] },
+      { "type": "text", "text": "问天气用 What’s the weather like? 答 It’s + 天气词。" }
+    ]
+  },
+  {
+    "subject": "en", "grade": 4, "term": "上", "unit": "句型", "category": "语法卡", "order": 1,
+    "title": "There is 与 There are",
+    "summary": "单数用 is，复数用 are，表示某处有某物。",
+    "keywords": ["there is", "there are", "某处有"],
+    "body": [
+      { "type": "text", "text": "There is + 单数名词；There are + 复数名词。否定在 be 后加 not，疑问把 be 提前。" },
+      { "type": "list", "items": ["There is a cat under the tree.", "There are two birds in the sky.", "Is there a park near here?"] }
+    ]
+  },
+  {
+    "subject": "en", "grade": 4, "term": "上", "unit": "句型", "category": "语法卡", "order": 2,
+    "title": "询问外貌",
+    "summary": "What’s he like? 问性格或外貌，答 He is tall 等。",
+    "keywords": ["What’s he like", "外貌", "tall", "short"],
+    "body": [
+      { "type": "text", "text": "问外貌：What does he look like? 问性格：What’s he like? 答句都用 He / She is + 形容词。" },
+      { "type": "table", "header": ["问", "答"], "rows": [["What’s she like?", "She is kind and quiet."], ["What does he look like?", "He is tall and thin."]] }
+    ]
+  }
+]

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M4 界面设计 · 背诵与间隔复习</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#fff; --ink:#1f2a44; --sub:#5d6b85; --line:#e3e9f2;
+    --blue:#3b6ef5; --blue-soft:#eaf0ff; --green:#18a978; --green-soft:#e6f7f1;
+    --orange:#f08c3c; --orange-soft:#fff2e6; --purple:#7a5cf0; --teal:#2b8fa8; --teal-soft:#e6f5f8;
+    --red:#e5484d; --red-soft:#ffeded;
+    --shadow:0 4px 18px rgba(31,42,68,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+  .hero{background:linear-gradient(135deg,#2b8fa8 0%,#57bdd1 50%,#3b6ef5 100%);color:#fff;padding:44px 0 38px;margin-bottom:24px}
+  .hero h1{margin:0 0 10px;font-size:29px}
+  .hero p{margin:4px 0;font-size:14px;opacity:.94}
+  .hero .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .hero .tags span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);padding:4px 12px;border-radius:999px;font-size:12.5px}
+
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:38px 0 4px}
+  .sec-head .no{font-size:12px;font-weight:700;color:#fff;background:var(--teal);border-radius:6px;padding:2px 9px}
+  .sec-head h2{margin:0;font-size:21px}
+  .sec-head .desc{color:var(--sub);font-size:13px;margin-left:auto}
+  .sec-note{color:var(--sub);font-size:13px;margin:0 0 18px}
+
+  .grid{display:flex;flex-wrap:wrap;gap:32px 28px;margin-top:16px}
+  .item{width:391px}
+  .cap{font-size:13.5px;font-weight:700;margin-bottom:6px}
+  .cap span{font-weight:400;color:var(--sub);font-size:12px;margin-left:6px}
+  .note{font-size:12px;color:var(--sub);line-height:1.75;margin-top:9px}
+  .note b{color:var(--ink)}
+
+  .frame{width:391px;background:#22293a;border-radius:30px;padding:8px;box-shadow:0 10px 30px rgba(31,42,68,.18)}
+  .screen{width:375px;height:720px;background:#f7f9fd;border-radius:23px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+  .sbar{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:11px;color:#5d6b85}
+  .sbar .g{letter-spacing:2px;font-size:9px}
+  .nav{height:43px;flex:none;display:flex;align-items:center;padding:0 14px;background:#fff;border-bottom:1px solid var(--line);position:relative;font-size:16px;font-weight:700}
+  .nav .bk{width:30px;font-size:16px;color:#7b879c;font-weight:400}
+  .nav .tt{flex:1;text-align:center;margin-left:-30px}
+  .nav .ac{position:absolute;right:14px;font-size:13px;color:var(--blue);font-weight:600}
+  .content{flex:1;padding:14px;overflow:hidden;display:flex;flex-direction:column;min-height:0;position:relative}
+  .tabs{height:50px;flex:none;background:#fff;border-top:1px solid var(--line);display:flex}
+  .tabs div{flex:1;display:flex;align-items:center;justify-content:center;font-size:12px;color:#9aa5bb}
+  .tabs div.on{color:var(--blue);font-weight:700}
+
+  .btn{height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:600}
+  .b-primary{background:var(--blue);color:#fff}
+  .b-teal{background:var(--teal);color:#fff;box-shadow:0 8px 18px rgba(43,143,168,.24)}
+  .b-ghost{background:#fff;color:var(--teal);border:1px solid #b7dbe4}
+  .b-plain{background:#eef1f7;color:var(--sub)}
+  .b-soft{background:var(--teal-soft);color:var(--teal)}
+  .footbar{flex:none;padding:10px 14px 14px;background:#fff;border-top:1px solid var(--line);display:flex;gap:10px}
+  .footbar .btn{flex:1}
+  .hint{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 2px 0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px}
+  .cell-group{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;box-shadow:var(--shadow);margin-bottom:12px}
+  .cell{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .cell:last-child{border-bottom:0}
+  .cell .v{margin-left:auto;color:var(--sub);font-size:13px;display:flex;align-items:center;gap:6px}
+  .ar{color:#c2cadb}
+  .tag{font-size:11px;border-radius:999px;padding:2px 9px;font-weight:600;display:inline-block}
+  .t-teal{color:var(--teal);background:var(--teal-soft)}
+  .t-green{color:var(--green);background:var(--green-soft)}
+  .t-orange{color:#a75f10;background:var(--orange-soft)}
+  .t-plain{color:var(--sub);background:#f0f3f9}
+
+  /* 首页入口 */
+  .kid{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .kid .av{width:32px;height:32px;border-radius:10px;background:linear-gradient(150deg,#2b8fa8,#57bdd1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .kid b{font-size:14px}
+  .kid span{font-size:11px;color:var(--sub)}
+  .checkin{background:linear-gradient(150deg,#fff8f0,#ffeede);border:1px solid #f7d9b6;border-radius:14px;padding:12px;margin-bottom:12px}
+  .checkin b{font-size:20px;color:#c26a16}
+  .checkin span{font-size:11px;color:#a86a2c}
+  .entry{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+  .entry .ic{width:42px;height:42px;border-radius:12px;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+  .entry b{font-size:15px;display:block;line-height:1.3}
+  .entry span{font-size:11.5px;color:var(--sub)}
+  .entry .go{margin-left:auto;color:var(--teal);font-size:12px;font-weight:600}
+
+  /* 背诵首页 */
+  .bigdue{background:linear-gradient(150deg,#2b8fa8,#57bdd1);border-radius:18px;padding:18px;color:#fff;margin-bottom:14px}
+  .bigdue .n{font-size:44px;font-weight:700;line-height:1.1}
+  .bigdue .t{font-size:12px;opacity:.9}
+  .bigdue .mix{font-size:11.5px;opacity:.92;margin-top:6px}
+  .choose{display:flex;flex-direction:column;gap:10px}
+  .choose .row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+  .choose .row .ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff}
+  .choose .row b{font-size:14.5px;display:block}
+  .choose .row span{font-size:11px;color:var(--sub)}
+  .choose .row .v{margin-left:auto;font-size:11.5px;color:#9aa5bb}
+  .statline{display:flex;gap:10px;margin-top:12px}
+  .statline div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .statline b{display:block;font-size:20px;line-height:1.2}
+  .statline span{font-size:10.5px;color:var(--sub)}
+
+  /* 单词卡 */
+  .cardstage{flex:1;display:flex;align-items:center;justify-content:center}
+  .wordcard{width:320px;height:400px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 36px rgba(31,42,68,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;position:relative}
+  .wordcard .frontword{font-size:44px;font-weight:700;letter-spacing:.5px}
+  .wordcard .play{margin-top:18px;width:56px;height:56px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center}
+  .wordcard .play i{width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+  .wordcard .flip{position:absolute;bottom:14px;font-size:11px;color:#9aa5bb}
+  .back .phonetic{font-size:13px;color:var(--sub)}
+  .back .meaning{font-size:26px;font-weight:700;margin:8px 0}
+  .back .sentence{font-size:12px;color:var(--sub);line-height:1.7}
+  .judge{display:flex;gap:8px;margin-top:14px}
+  .judge .btn{flex:1;height:44px;font-size:14px}
+  .j-again{background:#fff;color:var(--red);border:1px solid #f3c4c6}
+  .j-hard{background:var(--orange-soft);color:#a75f10}
+  .j-good{background:var(--green);color:#fff}
+  .progress{font-size:12px;color:var(--sub);margin-bottom:6px}
+
+  /* 选篇目 */
+  .poem{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .poem b{font-size:14px}
+  .poem span{font-size:11px;color:var(--sub);display:block}
+  .poem .v{margin-left:auto;font-size:11.5px;color:var(--teal);font-weight:600}
+
+  /* 默写 */
+  .recite-head{text-align:center;margin-bottom:16px}
+  .recite-head b{font-size:16px}
+  .recite-head span{display:block;font-size:11px;color:var(--sub)}
+  .line-given{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:18px;line-height:1.8;color:var(--sub)}
+  .line-answer{margin-top:10px;background:#fff;border:1px solid #b7dbe4;border-radius:12px;padding:14px;min-height:64px;font-size:18px;line-height:1.8}
+  .line-answer .cursor{display:inline-block;width:2px;height:20px;background:var(--teal);vertical-align:middle}
+  .recite-tip{font-size:11px;color:#9aa5bb;text-align:center;margin-top:10px}
+
+  /* 结果 */
+  .wrongcount{display:flex;align-items:baseline;gap:8px;margin:6px 0 4px}
+  .wrongcount b{font-size:44px;color:var(--red);line-height:1}
+  .wrongcount span{font-size:13px;color:var(--sub)}
+  .wrongline{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px;line-height:1.9}
+  .wrongline .k{font-size:11px;color:#9aa5bb;display:block}
+  .wrongline em{font-style:normal;color:var(--red);text-decoration:underline}
+  .wrongline .right{color:var(--green)}
+  .btns3{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+
+  .emptybox{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 30px}
+  .emptybox .ic{width:66px;height:66px;border-radius:20px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:26px;color:#b9c4da;margin-bottom:14px}
+  .emptybox b{font-size:15.5px}
+  .emptybox p{font-size:12.5px;color:var(--sub);line-height:1.8;margin:8px 0 0}
+  .emptybox .btn{margin-top:18px;width:220px}
+
+  footer{margin:50px 0 40px;padding-top:16px;border-top:1px solid var(--line);color:#96a0b5;font-size:12px;line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>M4 界面设计 · 背诵与间隔复习</h1>
+    <p>依据 <b>规划-v2\M4-背诵与间隔复习.md</b> 与 <b>docs\M4-开工方案.md</b>。</p>
+    <p>9 屏：首页入口、背诵首页、单词卡正反、翻面三档、选篇目、默写、结果、空态、错词复听。</p>
+    <div class="tags"><span>三档单词卡</span><span>间隔 1/2/4/7/15/30 天</span><span>古诗文逐句默写</span><span>错词复听</span><span>9 屏</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="sec-head"><span class="no">01</span><h2>入口与背诵首页</h2><span class="desc">首页加一块，其余在背诵里</span></div>
+  <p class="sec-note">M0 定的首页只有切换条，M4 在打卡条下面加一块「背诵复习」入口，不加听写和错题本入口（那两个走 tabBar）。</p>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">01 首页<span>新增背诵入口</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="kid"><div class="av">老</div><div><b>老大</b><br><span>七年级 · 上</span></div></div>
+          <div class="checkin"><b>连续打卡 5 天</b> <span>· 今天已完成</span></div>
+
+          <div class="entry">
+            <div class="ic">诵</div>
+            <div><b>背诵复习</b><span>单词卡 · 古诗文默写 · 错词复听</span></div>
+            <div class="go">今日待复习 8 项 ›</div>
+          </div>
+
+          <span class="hint">没有到期项时入口显示「今天没有待复习」，不弹提醒。</span>
+        </div>
+        <div class="tabs"><div class="on">首页</div><div>听写</div><div>错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">入口只显示数量和三个小字，不放进度环；M0 的打卡条样式不变。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">02 背诵首页</div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">背诵复习</span></div>
+        <div class="content">
+          <div class="bigdue">
+            <div class="t">今日待复习</div>
+            <div class="n">8 项</div>
+            <div class="mix">单词 5 · 古诗文 1 · 错词 2</div>
+          </div>
+
+          <div class="choose">
+            <div class="row">
+              <div class="ic" style="background:#2b8fa8">▶</div>
+              <div><b>开始复习</b><span>今天到期的单词、篇目、错词合成一轮</span></div>
+              <div class="v">›</div>
+            </div>
+            <div class="row">
+              <div class="ic" style="background:#3b6ef5">＋</div>
+              <div><b>背新词</b><span>按课次选词，第一次评价就排队</span></div>
+              <div class="v">›</div>
+            </div>
+            <div class="row">
+              <div class="ic" style="background:#f08c3c">诗</div>
+              <div><b>古诗文默写</b><span>逐句接龙，标点不计</span></div>
+              <div class="v">›</div>
+            </div>
+          </div>
+
+          <div class="statline">
+            <div><b>3</b><span>今日已复习</span></div>
+            <div><b>32</b><span>已掌握单词</span></div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">三个入口只有「开始复习」带数字；今日已复习按当天评价过的项计，已掌握单词只算单词。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">03 空状态<span>今天没有待复习</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">背诵复习</span></div>
+        <div class="content">
+          <div class="emptybox">
+            <div class="ic">✓</div>
+            <b>今天没有待复习</b>
+            <p>可以背几个新词，或者挑一篇古诗文默写。</p>
+            <div class="btn b-teal">背新词</div>
+          </div>
+          <div class="statline">
+            <div><b>3</b><span>今日已复习</span></div>
+            <div><b>32</b><span>已掌握单词</span></div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">空状态不放「明天再来」这种提醒；不推送、不弹窗，靠孩子自己点进来。</p>
+    </div>
+
+  </div>
+
+  <div class="sec-head"><span class="no">02</span><h2>单词卡</h2><span class="desc">正反面 + 三档</span></div>
+  <p class="sec-note">正面只有单词和播放；点卡片翻面才看答案。三个按钮对应「不认识 / 模糊 / 认识」，语文词卡正面换成拼音。</p>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">04 单词卡<span>正面</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">单词卡</span><span class="ac">退出</span></div>
+        <div class="content">
+          <div class="progress">5 / 12</div>
+          <div class="cardstage">
+            <div class="wordcard">
+              <div class="frontword">healthy</div>
+              <div class="play"><i></i></div>
+              <div class="flip">点卡片看答案</div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">读音用预生成音频，没有音频时播放键置灰并提示「这个词暂时没有读音」；语文卡片正面换成拼音，播放键不显示。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">05 单词卡<span>翻面与三档</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">单词卡</span><span class="ac">退出</span></div>
+        <div class="content">
+          <div class="progress">5 / 12</div>
+          <div class="cardstage">
+            <div class="wordcard back">
+              <div class="phonetic">/ˈhelθi/</div>
+              <div class="meaning">健康的</div>
+              <div class="sentence">Keep healthy by eating well.<br>吃得健康，保持身体健康。</div>
+            </div>
+          </div>
+          <div class="judge">
+            <div class="btn j-again">不认识</div>
+            <div class="btn j-hard">模糊</div>
+            <div class="btn j-good">认识</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">评价后立刻进下一张；退出时已评价的已保存。翻面不单独设按钮，点卡片即可，避免多一步。</p>
+    </div>
+
+  </div>
+
+  <div class="sec-head"><span class="no">03</span><h2>古诗文默写</h2><span class="desc">选篇目 → 逐句 → 结果</span></div>
+  <p class="sec-note">先做逐句接龙：给上一句，填下一句。判分逐字，标点不计，错字标红。</p>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">06 选篇目</div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">古诗文默写</span></div>
+        <div class="content">
+          <div class="hint" style="margin:0 0 12px 4px">七年级 · 上</div>
+          <div class="poem"><div><b>观沧海</b><span>曹操 · 4 句</span></div><div class="v">开始 ›</div></div>
+          <div class="poem"><div><b>闻王昌龄左迁龙标遥有此寄</b><span>李白 · 2 句</span></div><div class="v">开始 ›</div></div>
+          <div class="poem"><div><b>次北固山下</b><span>王湾 · 4 句</span></div><div class="v">开始 ›</div></div>
+          <div class="poem"><div><b>天净沙 · 秋思</b><span>马致远 · 2 句</span></div><div class="v">开始 ›</div></div>
+          <span class="hint">篇目按课本古诗文单元录，先放了 7 首样例。</span>
+        </div>
+      </div></div>
+      <p class="note">列表显示篇名、作者、句数；已掌握的篇目不隐藏，但后面标「已掌握」。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">07 默写<span>逐句接龙</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">观沧海</span><span class="ac">退出</span></div>
+        <div class="content">
+          <div class="progress" style="text-align:center">3 / 6</div>
+          <div class="recite-head"><b>水何澹澹，</b><span>接下一句</span></div>
+          <div class="line-answer">山岛竦峙<span class="cursor"></span></div>
+          <span class="recite-tip">标点不用写，写完点「确定」</span>
+        </div>
+        <div class="footbar"><div class="btn b-teal">确定</div></div>
+      </div></div>
+      <p class="note">上一句放上方当提示，输入框只填下一句；一屏一句，避免长诗滚动。键盘回车等同确定。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">08 结果<span>错 2 处</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">默写结果</span></div>
+        <div class="content">
+          <div class="wrongcount"><b>2</b><span>处错误</span></div>
+          <span class="hint" style="margin:0 0 10px 2px">观沧海 · 共 6 句</span>
+
+          <div class="wrongline">
+            <span class="k">第 2 句</span>
+            你写：山岛<em>耸</em>峙<br>
+            正确：山岛<span class="right">竦</span>峙
+          </div>
+          <div class="wrongline">
+            <span class="k">第 3 句</span>
+            你写：树木丛生，百草丰<em>茂</em><br>
+            正确：树木丛生，百草丰<span class="right">茂</span>（标点不计）
+          </div>
+
+          <div class="btns3">
+            <div class="btn b-teal">只重做错句（2 句）</div>
+            <div class="btn b-ghost">再来一遍</div>
+            <div class="btn b-plain">完成</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">错字标红并给正确写法；「只重做错句」只排错的那两句，全对才算整篇通过；「完成」回背诵首页。</p>
+    </div>
+
+  </div>
+
+  <div class="sec-head"><span class="no">04</span><h2>错词复听与取舍</h2><span class="desc">复用听写样式</span></div>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">09 错词复听<span>并入开始复习</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">错词复听</span><span class="ac">退出</span></div>
+        <div class="content">
+          <div class="progress">2 / 5 · 错词</div>
+          <div class="cardstage">
+            <div class="wordcard" style="height:260px">
+              <div class="play" style="margin-top:0"><i></i></div>
+              <div class="flip" style="position:static;margin-top:18px">点一下再听一遍</div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:16px;color:#aab4c8">在这里写英文</div>
+        </div>
+        <div class="footbar"><div class="btn b-teal">确定</div></div>
+      </div></div>
+      <p class="note">样式沿用 M1 听音写词；写对一次 correctStreak+1，连对两次不再进待复习。没有音频时降级成看中文写词。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">这版的取舍</div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)">
+        <div class="cell"><span>首页入口</span><div class="v" style="text-align:right">只在打卡条下加背诵一块，不加听写/错题本入口</div></div>
+        <div class="cell"><span>单词卡</span><div class="v" style="text-align:right">点卡片翻面，不单独做「看答案」按钮</div></div>
+        <div class="cell"><span>默写</span><div class="v" style="text-align:right">先逐句接龙，挖空以后再加</div></div>
+        <div class="cell"><span>提醒</span><div class="v" style="text-align:right">只显示数量，不推送、不弹窗</div></div>
+        <div class="cell"><span>没画</span><div class="v" style="text-align:right">跟读打分、闯关、强制顺序、进度环</div></div>
+        <div class="cell"><span>待确认</span><div class="v" style="text-align:right">「模糊」要不要二次确认；默写是否给提示</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    M4 界面设计 · 2026-11-29 · 9 屏 · 只覆盖 P1 背诵与间隔复习；跟读打分、挖空默写未画。<br>
+    色值：背诵主色青 #2b8fa8、主蓝 #3b6ef5、通过绿 #18a978、警示红 #e5484d；卡片圆角 28rpx、按钮 88rpx。
+  </footer>
+
+</div>
+</body>
+</html>

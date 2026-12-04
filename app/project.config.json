@@ -1,0 +1,12 @@
+{
+  "description": "家庭学习 M0",
+  "miniprogramRoot": "dist/build/mp-weixin",
+  "compileType": "miniprogram",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "minified": true
+  },
+  "appid": "",
+  "projectname": "studytool"
+}

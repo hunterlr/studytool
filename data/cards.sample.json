@@ -1,0 +1,71 @@
+[
+  {
+    "subject": "en",
+    "grade": 7,
+    "term": "上",
+    "unit": "时态",
+    "category": "语法卡",
+    "title": "现在完成时",
+    "summary": "have / has + 过去分词，强调过去的动作对现在造成的影响。",
+    "keywords": ["现在完成时", "since", "for", "过去分词"],
+    "order": 1,
+    "body": [
+      { "type": "text", "text": "肯定：主语 + have / has + 过去分词。否定：haven’t / hasn’t + 过去分词。" },
+      { "type": "list", "items": ["I have lived here for ten years.", "She has just finished her homework."] },
+      {
+        "type": "table",
+        "header": ["词", "接什么", "例子"],
+        "rows": [
+          ["since", "时间点", "since 2019"],
+          ["for", "时间段", "for three years"]
+        ]
+      }
+    ]
+  },
+  {
+    "subject": "zh",
+    "grade": 4,
+    "term": "上",
+    "unit": "阅读方法",
+    "category": "方法卡",
+    "title": "赏析句子的答题公式",
+    "summary": "先看修辞，再说写出了什么，最后落到表达的感情。",
+    "keywords": ["赏析句子", "修辞", "答题方法"],
+    "order": 1,
+    "body": [
+      { "type": "text", "text": "看到“这句话好在哪里”，按三步答：指出手法 → 写出画面 → 说出感情。" },
+      { "type": "list", "items": ["手法：比喻、拟人、排比、夸张。", "画面：把句子换成一幅能看见的画。", "感情：喜爱、赞美、思念、惋惜。"] },
+      {
+        "type": "table",
+        "header": ["问法", "先答什么"],
+        "rows": [
+          ["用了什么修辞", "手法 + 例子"],
+          ["好在哪里", "画面 + 感情"]
+        ]
+      }
+    ]
+  },
+  {
+    "subject": "ma",
+    "grade": 4,
+    "term": "上",
+    "unit": "面积",
+    "category": "知识卡",
+    "title": "三角形面积",
+    "summary": "底 × 高 ÷ 2，底和高必须互相垂直。",
+    "keywords": ["三角形面积", "底", "高"],
+    "order": 1,
+    "body": [
+      { "type": "text", "text": "面积 = 底 × 高 ÷ 2。两个完全一样的三角形能拼成一个平行四边形，所以要除以 2。" },
+      { "type": "text", "text": "易错：高要从顶点垂直落到对应的底上，不能拿斜边当高。" },
+      {
+        "type": "table",
+        "header": ["已知", "怎么求"],
+        "rows": [
+          ["底 6、高 4", "6 × 4 ÷ 2 = 12"],
+          ["面积 12、底 6", "高 = 12 × 2 ÷ 6 = 4"]
+        ]
+      }
+    ]
+  }
+]

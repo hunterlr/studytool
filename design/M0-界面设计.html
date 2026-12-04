@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M0 界面设计 · 家庭学习工具</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#fff; --ink:#1f2a44; --sub:#5d6b85; --line:#e3e9f2;
+    --blue:#3b6ef5; --blue-soft:#eaf0ff;
+    --green:#18a978; --green-soft:#e6f7f1;
+    --orange:#f08c3c; --orange-soft:#fff2e6;
+    --purple:#7a5cf0; --purple-soft:#f0ecff;
+    --red:#e5484d; --red-soft:#ffeded;
+    --shadow:0 4px 18px rgba(31,42,68,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+  .hero{background:linear-gradient(135deg,#3b6ef5 0%,#6d8dff 55%,#7a5cf0 100%);color:#fff;padding:46px 0 40px;margin-bottom:26px}
+  .hero h1{margin:0 0 10px;font-size:30px;letter-spacing:.5px}
+  .hero p{margin:4px 0;font-size:14.5px;opacity:.94}
+  .hero .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .hero .tags span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);padding:4px 12px;border-radius:999px;font-size:12.5px}
+
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:42px 0 6px}
+  .sec-head .no{font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:6px;padding:2px 9px}
+  .sec-head h2{margin:0;font-size:22px}
+  .sec-head .desc{color:var(--sub);font-size:13px;margin-left:auto}
+  .sec-note{color:var(--sub);font-size:13px;margin:0 0 20px;padding-left:2px}
+
+  /* 规范卡 */
+  .spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 14px;font-size:12.5px;color:var(--sub);font-weight:700;letter-spacing:.4px}
+  .swatches{display:flex;flex-wrap:wrap;gap:10px}
+  .sw{width:62px}
+  .sw i{display:block;height:42px;border-radius:9px}
+  .sw span{display:block;font-size:10.5px;color:var(--sub);margin-top:5px;line-height:1.45}
+  .ts div{display:flex;align-items:baseline;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .ts div:last-child{border:0}
+  .ts em{font-style:normal;color:var(--sub);font-size:11px}
+  .specrow{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:12.5px;color:var(--sub);flex-wrap:wrap}
+  .demo-btn{height:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;padding:0 18px}
+  .dp{background:var(--blue);color:#fff}
+  .dg{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+  .dd{background:#eef1f7;color:#a7b0c4}
+  .tag{font-size:11px;border-radius:999px;padding:2px 9px;display:inline-block;font-weight:600}
+  .t-warn{color:#a75f10;background:var(--orange-soft)}
+  .t-plain{color:var(--sub);background:#f0f3f9}
+  .t-ok{color:var(--green);background:var(--green-soft)}
+  .dots{display:flex;flex-wrap:wrap;gap:14px}
+  .dots span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
+  .dots i{width:9px;height:9px;border-radius:50%;display:block}
+
+  /* 流程 */
+  .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+  .flow .step{background:#f6f8fd;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:13px;text-align:center;line-height:1.4}
+  .flow .step b{display:block;font-size:13px}
+  .flow .step span{color:var(--sub);font-size:11.5px}
+  .flow .ar{color:#b9c4da;font-weight:700}
+
+  /* 设计稿 */
+  .grid{display:flex;flex-wrap:wrap;gap:34px 28px;margin-top:22px}
+  .item{width:391px}
+  .cap{font-size:13.5px;font-weight:700;margin-bottom:4px}
+  .cap span{font-weight:400;color:var(--sub);font-size:12px;margin-left:6px}
+  .note{font-size:12px;color:var(--sub);line-height:1.75;margin-top:9px}
+  .note b{color:var(--ink)}
+  .note code{background:#eef2fa;border-radius:4px;padding:1px 5px;font-size:11px;color:#41527a}
+
+  .frame{width:391px;background:#22293a;border-radius:30px;padding:8px;box-shadow:0 10px 30px rgba(31,42,68,.18)}
+  .screen{width:375px;height:720px;background:#f7f9fd;border-radius:23px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+  .sbar{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:11px;color:#5d6b85}
+  .sbar .g{letter-spacing:2px;font-size:9px}
+  .nav{height:43px;flex:none;display:flex;align-items:center;padding:0 14px;background:#fff;border-bottom:1px solid var(--line);position:relative;font-size:16px;font-weight:700}
+  .nav .bk{width:30px;font-size:16px;color:#7b879c;font-weight:400}
+  .nav .tt{flex:1;text-align:center;margin-left:-30px}
+  .nav .ac{position:absolute;right:14px;font-size:13.5px;color:var(--blue);font-weight:600}
+  .content{flex:1;padding:14px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+  .content.plain{padding:0}
+  .tabs{height:50px;flex:none;background:#fff;border-top:1px solid var(--line);display:flex}
+  .tabs div{flex:1;display:flex;align-items:center;justify-content:center;font-size:12px;color:#9aa5bb}
+  .tabs div.on{color:var(--blue);font-weight:700}
+
+  /* 通用块 */
+  .cellgroup{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;box-shadow:var(--shadow);margin-bottom:12px}
+  .cell{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .cell:last-child{border-bottom:0}
+  .cell .v{margin-left:auto;color:var(--sub);font-size:13.5px;display:flex;align-items:center;gap:6px}
+  .cell .ar{color:#c2cadb;font-size:13px}
+  .cell.danger{color:var(--red)}
+  .sdot{width:8px;height:8px;border-radius:50%;flex:none}
+  .glabel{font-size:11.5px;color:var(--sub);margin:0 0 7px 4px;letter-spacing:.3px}
+  .btn{height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:600}
+  .b-primary{background:var(--blue);color:#fff;box-shadow:0 6px 14px rgba(59,110,245,.24)}
+  .b-ghost{background:#fff;color:var(--blue);border:1px solid #c9d6f7}
+  .b-plain{background:#eef1f7;color:var(--sub)}
+  .b-danger{background:var(--red);color:#fff}
+  .footbar{flex:none;padding:10px 14px 14px;background:#fff;border-top:1px solid var(--line);display:flex;gap:10px}
+  .footbar .btn{flex:1}
+  .hint{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 2px 0}
+  .fieldlabel{font-size:11.5px;color:var(--sub);margin:2px 0 7px 4px}
+
+  .field{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:12px;font-size:14.5px;display:flex;align-items:center}
+  .field input{border:0;outline:0;width:100%;font:inherit;color:var(--ink);background:transparent}
+  .field input::placeholder{color:#a9b3c6}
+  .field.err{border-color:#f2b6b8;background:#fffafa}
+  .errtext{font-size:12px;color:var(--red);margin:-6px 0 10px 4px}
+  .seg{display:flex;background:#f0f3f9;border-radius:9px;padding:3px;gap:3px;width:100%}
+  .seg div{flex:1;text-align:center;padding:6px 0;font-size:13.5px;color:var(--sub);border-radius:7px}
+  .seg div.on{background:#fff;color:var(--blue);font-weight:700;box-shadow:0 1px 3px rgba(31,42,68,.08)}
+
+  /* 空态 */
+  .empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:30px}
+  .illus{width:132px;height:104px;position:relative;margin-bottom:24px}
+  .illus i{position:absolute;display:block;border-radius:7px}
+  .illus .a{left:10px;bottom:0;width:46px;height:66px;background:linear-gradient(160deg,#eaf0ff,#d5e2ff);border:1px solid #c2d4fb}
+  .illus .b{left:62px;bottom:12px;width:52px;height:78px;background:linear-gradient(160deg,#fff2e6,#ffe2c6);border:1px solid #f8d3ad}
+  .illus .c{left:30px;top:2px;width:16px;height:16px;border-radius:50%;background:#f08c3c;opacity:.9}
+  .illus .d{left:70px;top:22px;width:10px;height:10px;border-radius:50%;background:#3b6ef5;opacity:.35}
+  .empty p{font-size:19px;font-weight:700;letter-spacing:.3px;margin:0}
+  .empty .btn{width:190px;margin-top:20px}
+
+  /* 孩子卡 */
+  .childrow{display:flex;gap:10px;padding:2px 0 6px;overflow:hidden}
+  .childcard{flex:none;width:152px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:var(--shadow);position:relative}
+  .childcard.on{border-color:#b9cdfb;background:linear-gradient(160deg,#f7faff,#eef4ff)}
+  .childcard .av{width:38px;height:38px;border-radius:11px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;margin-bottom:8px}
+  .childcard b{display:block;font-size:14.5px;line-height:1.3}
+  .childcard span{font-size:11.5px;color:var(--sub)}
+  .childcard .ck{position:absolute;right:9px;top:9px;width:17px;height:17px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+  .addcard{flex:none;width:74px;border:1px dashed #c6d0e3;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9aa5bb;background:#fbfcff}
+  .addcard b{font-size:19px;line-height:1}
+  .addcard span{font-size:11px;margin-top:5px}
+  .pflag{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#7b879c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-bottom:10px}
+  .pflag i{width:5px;height:5px;border-radius:50%;background:var(--orange);display:block}
+  .hometop{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+  .homehint{font-size:11.5px;color:#aab4c8;text-align:right;line-height:1.5}
+
+  /* 我的 */
+  .mehero{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+  .mehero .av{width:44px;height:44px;border-radius:13px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700}
+  .mehero b{font-size:15.5px;display:block;line-height:1.3}
+  .mehero span{font-size:11.5px;color:var(--sub)}
+
+  /* 弹层 */
+  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;z-index:5}
+  .mask{position:absolute;inset:0;background:rgba(24,28,36,.4)}
+  .sheet{position:relative;background:#fff;border-radius:18px 18px 0 0;padding-top:8px}
+  .sheet h4{font-size:15px;text-align:center;margin:8px 0 6px;font-weight:700}
+  .sheet .cell{padding:15px 16px}
+  .sheet .cancel{border-top:1px solid var(--line);text-align:center;padding:13px;font-size:14.5px;color:var(--sub)}
+  .sheet .newchild{color:var(--blue);font-weight:600}
+
+  .dialogwrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:6;padding:0 36px}
+  .dialog{position:relative;width:100%;background:#fff;border-radius:16px;padding:20px 16px 0;text-align:center;box-shadow:0 12px 30px rgba(31,42,68,.16)}
+  .dialog h5{margin:0 0 8px;font-size:15.5px}
+  .dialog p{margin:0 0 16px;font-size:12.5px;color:var(--sub);line-height:1.75}
+  .dialog .acts{display:flex;margin:0 -16px;border-top:1px solid var(--line)}
+  .dialog .acts div{flex:1;padding:12px;font-size:14.5px}
+  .dialog .acts div+div{border-left:1px solid var(--line)}
+  .dialog .acts .warn{color:var(--red);font-weight:700}
+
+  /* toast */
+  .toast{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);background:rgba(31,42,68,.88);color:#fff;font-size:13.5px;padding:10px 20px;border-radius:10px;z-index:9}
+
+  /* 口令 */
+  .pinwrap{text-align:center;padding-top:26px}
+  .pinwrap .t{font-size:14.5px;color:var(--sub)}
+  .pin{display:flex;gap:9px;justify-content:center;margin:16px 0 4px}
+  .pin i{width:44px;height:52px;border:1px solid var(--line);border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px;color:var(--ink)}
+  .pin i.f{border-color:#b9cdfb;background:#f3f7ff}
+  .pin i.cur{border-color:var(--blue)}
+  .pinerr{color:var(--red);font-size:12.5px;margin-top:8px}
+  .pintip{color:var(--sub);font-size:12px;line-height:1.75;margin-top:14px}
+
+  /* 关于 */
+  .abouthero{text-align:center;padding:20px 0 16px}
+  .logo{width:58px;height:58px;border-radius:18px;background:linear-gradient(150deg,#3b6ef5,#7a5cf0);margin:0 auto 10px}
+  .abouthero b{font-size:15px}
+  .abouthero span{display:block;font-size:11.5px;color:var(--sub);margin-top:3px}
+  .aboutcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+  .aboutcard h6{margin:0 0 6px;font-size:13px}
+  .aboutcard p{margin:0;font-size:12px;color:var(--sub);line-height:1.8}
+  .aboutcard .kv{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);padding:7px 0;border-bottom:1px solid var(--line)}
+  .aboutcard .kv:last-child{border:0}
+
+  /* 版本页 */
+  .verhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .verhead .av{width:26px;height:26px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+  .verhead b{font-size:13.5px}
+  .verhead span{font-size:11.5px;color:var(--sub)}
+  .verrow{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .verrow:last-child{border-bottom:0}
+  .verrow .v{margin-left:auto;font-size:12.5px;color:var(--sub);display:flex;align-items:center;gap:6px}
+  .verrow.off{color:#aab4c8}
+  .verrow.off .v{color:#b7c0d2}
+
+  /* 网络失败 */
+  .netfail{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .netfail .ring{width:66px;height:66px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:26px;color:#c2a06a;margin-bottom:16px;box-shadow:var(--shadow)}
+  .netfail p{margin:0 0 16px;font-size:15px;font-weight:600}
+  .netfail .btn{width:150px}
+
+  /* 组件库 */
+  .comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .comp .card p{margin:8px 0 0;font-size:12px;color:var(--sub);line-height:1.7}
+  .cmp-demo{background:#f7f9fd;border-radius:10px;padding:12px}
+
+  footer{margin:56px 0 40px;padding-top:18px;border-top:1px solid var(--line);color:#96a0b5;font-size:12px;line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>M0 界面设计</h1>
+    <p>依据 M0 文档与 <code style="background:rgba(255,255,255,.16);padding:1px 6px;border-radius:4px">docs\M0-开工方案.md</code>；只做 M0 底座，听写与错题本是占位页。</p>
+    <p>设计宽 750rpx，稿面按 375px 屏宽 1:1 展示；25 屏覆盖页面、弹层、校验、异常和组件。</p>
+    <div class="tags"><span>微信小程序</span><span>uni-app + Vue 3</span><span>25 屏</span><span>M0 范围</span><span>深色机身预览</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 规范 -->
+  <div class="sec-head"><span class="no">01</span><h2>设计规范</h2><span class="desc">沿用方案页的色系，页面里不写死色值</span></div>
+  <p class="sec-note">主色、辅助色、学科色都收进 tokens.scss；下面这套与根目录方案 HTML 一致，换肤只改变量。</p>
+  <div class="spec">
+    <div class="card">
+      <h3>基础色</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:#3b6ef5"></i><span>主蓝<br>#3b6ef5</span></div>
+        <div class="sw"><i style="background:#eaf0ff"></i><span>主蓝浅<br>#eaf0ff</span></div>
+        <div class="sw"><i style="background:#18a978"></i><span>通过<br>#18a978</span></div>
+        <div class="sw"><i style="background:#f08c3c"></i><span>提醒<br>#f08c3c</span></div>
+        <div class="sw"><i style="background:#e5484d"></i><span>警示<br>#e5484d</span></div>
+        <div class="sw"><i style="background:#1f2a44"></i><span>正文<br>#1f2a44</span></div>
+        <div class="sw"><i style="background:#5d6b85"></i><span>次要<br>#5d6b85</span></div>
+        <div class="sw"><i style="background:#e3e9f2"></i><span>描边<br>#e3e9f2</span></div>
+        <div class="sw"><i style="background:#f7f9fd"></i><span>页面底<br>#f7f9fd</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>字号（rpx）</h3>
+      <div class="ts">
+        <div><span style="font-size:21px;font-weight:700">先把孩子加进来。</span><em>42rpx 空态主句</em></div>
+        <div><span style="font-size:17px;font-weight:700">教材版本</span><em>34rpx 导航</em></div>
+        <div><span style="font-size:15px">语文　人教部编版</span><em>30rpx 正文</em></div>
+        <div><span style="font-size:12.5px;color:#5d6b85">七年级 · 上</span><em>26rpx 辅助</em></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>按钮与标签</h3>
+      <div class="specrow"><span class="demo-btn dp">保存</span><span>主按钮 88rpx 高、圆角 22rpx</span></div>
+      <div class="specrow"><span class="demo-btn dg">用默认，稍后再改</span><span>次按钮 白底描边</span></div>
+      <div class="specrow"><span class="demo-btn dd">保存</span><span>不可用</span></div>
+      <div class="specrow" style="margin:0"><span class="tag t-warn">暂未收录</span><span class="tag t-plain">八年级起</span><span class="tag t-ok">已保存</span><span>状态标签</span></div>
+    </div>
+    <div class="card">
+      <h3>学科色点</h3>
+      <div class="dots">
+        <span><i style="background:#f08c3c"></i>语文</span>
+        <span><i style="background:#3b6ef5"></i>数学</span>
+        <span><i style="background:#18a978"></i>英语</span>
+        <span><i style="background:#c2417c"></i>道德与法治</span>
+        <span><i style="background:#8a6a3c"></i>历史</span>
+        <span><i style="background:#7a5cf0"></i>物理</span>
+        <span><i style="background:#e5484d"></i>化学</span>
+        <span><i style="background:#2b8fa8"></i>地理</span>
+        <span><i style="background:#4a9c4a"></i>生物</span>
+      </div>
+      <p style="font-size:11.5px;color:#5d6b85;line-height:1.7;margin:12px 0 0">只用在教材版本行首，帮助家长一眼分科，不当作功能入口色。</p>
+    </div>
+    <div class="card">
+      <h3>孩子色块</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)"></i><span>老大</span></div>
+        <div class="sw"><i style="background:linear-gradient(150deg,#f08c3c,#f5ac6b)"></i><span>老二</span></div>
+        <div class="sw"><i style="background:linear-gradient(150deg,#18a978,#3fc79a)"></i><span>老三</span></div>
+        <div class="sw"><i style="background:linear-gradient(150deg,#7a5cf0,#9b85ff)"></i><span>老四</span></div>
+      </div>
+      <p style="font-size:11.5px;color:#5d6b85;line-height:1.7;margin:12px 0 0">昵称首字 + 渐变块；不弹微信头像授权，拿不到头像也照常用。</p>
+    </div>
+    <div class="card">
+      <h3>圆角与间距</h3>
+      <div class="ts">
+        <div><span>页面左右留白</span><em>32rpx</em></div>
+        <div><span>卡片圆角</span><em>28rpx</em></div>
+        <div><span>按钮圆角</span><em>22rpx</em></div>
+        <div><span>卡片间距</span><em>24rpx</em></div>
+        <div><span>点击热区</span><em>不小于 88rpx</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 流程 -->
+  <div class="sec-head"><span class="no">02</span><h2>主流程</h2><span class="desc">首次进入与身份切换</span></div>
+  <p class="sec-note">M0 4.1 的顺序：空状态 → 添加孩子 → 教材版本 → 首页。身份切换只在本机完成，口令可跳过。</p>
+  <div class="flow">
+    <div class="step"><b>空状态</b><span>先把孩子加进来</span></div>
+    <span class="ar">→</span>
+    <div class="step"><b>添加孩子</b><span>昵称 / 年级 / 学期</span></div>
+    <span class="ar">→</span>
+    <div class="step"><b>教材版本</b><span>带默认，可改</span></div>
+    <span class="ar">→</span>
+    <div class="step"><b>首页</b><span>孩子切换条</span></div>
+    <span class="ar" style="margin-left:14px">⇢</span>
+    <div class="step"><b>我的</b><span>切身份 / 档案 / 口令</span></div>
+  </div>
+
+  <!-- A 启动与建档 -->
+  <div class="sec-head"><span class="no">03</span><h2>启动与建档</h2><span class="desc">6 屏</span></div>
+  <p class="sec-note">首次进入没有家庭时走这条线；加载与网络异常也在这组里。</p>
+  <div class="grid">
+
+    <!-- 01 启动 -->
+    <div class="item">
+      <div class="cap">01 启动<span>静默登录</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content" style="justify-content:center;align-items:center;background:#fff">
+          <div class="logo" style="width:64px;height:64px;border-radius:20px"></div>
+          <div style="margin-top:14px;font-size:14px;color:#5d6b85">正在准备…</div>
+          <div style="display:flex;gap:6px;margin-top:14px">
+            <i style="width:6px;height:6px;border-radius:50%;background:#c9d6f7;display:block"></i>
+            <i style="width:6px;height:6px;border-radius:50%;background:#9db9f8;display:block"></i>
+            <i style="width:6px;height:6px;border-radius:50%;background:#3b6ef5;display:block"></i>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">冷启动读本机 token，过期就静默重登；这一步不弹登录页，也不出现微信授权框。「正在准备…」是设计稿新拟，待确认。</p>
+    </div>
+
+    <!-- 02 空状态 -->
+    <div class="item">
+      <div class="cap">02 首次进入<span>无家庭</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="empty">
+            <div class="illus"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+            <p>先把孩子加进来。</p>
+            <div class="btn b-primary">开始</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">文案取自 M0 4.1 原文。点「开始」先 <code>POST /family</code> 建空家庭（幂等），再进加孩子页；失败留在本页，按钮下方出现「再试一次」。</p>
+    </div>
+
+    <!-- 03 添加孩子 -->
+    <div class="item">
+      <div class="cap">03 添加孩子<span>首次模式</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">添加孩子</span></div>
+        <div class="content">
+          <div class="fieldlabel">昵称</div>
+          <div class="field"><input value="老大" placeholder="孩子的昵称"></div>
+          <div class="fieldlabel">年级</div>
+          <div class="cellgroup" style="margin-bottom:12px"><div class="cell"><span>年级</span><span class="v">七年级 <span class="ar">›</span></span></div></div>
+          <div class="fieldlabel">当前学期</div>
+          <div class="field" style="padding:8px 10px"><div class="seg"><div class="on">上</div><div>下</div></div></div>
+          <p class="hint">家里有几个孩子就加几个</p>
+        </div>
+        <div class="footbar"><div class="btn b-primary">保存</div></div>
+      </div></div>
+      <p class="note">年级用原生 picker（一至九年级）；学期两个按钮。保存后进教材版本页，<b>不弹「是否继续添加」</b>，回首页时想加再点「+」。</p>
+    </div>
+
+    <!-- 04 校验 -->
+    <div class="item">
+      <div class="cap">04 添加孩子<span>昵称为空</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">添加孩子</span></div>
+        <div class="content">
+          <div class="fieldlabel">昵称</div>
+          <div class="field err"><input placeholder="孩子的昵称"></div>
+          <div class="errtext">先给孩子取个名字。</div>
+          <div class="fieldlabel">年级</div>
+          <div class="cellgroup" style="margin-bottom:12px"><div class="cell"><span>年级</span><span class="v">七年级 <span class="ar">›</span></span></div></div>
+          <div class="fieldlabel">当前学期</div>
+          <div class="field" style="padding:8px 10px"><div class="seg"><div class="on">上</div><div>下</div></div></div>
+        </div>
+        <div class="footbar"><div class="btn b-primary">保存</div></div>
+      </div></div>
+      <p class="note">校验在提交时做，只标出错的那一格，不用 toast 打断。提示文案是设计稿新拟，待确认。</p>
+    </div>
+
+    <!-- 05 教材版本 七年级 -->
+    <div class="item">
+      <div class="cap">05 教材版本<span>七年级 · 9 科</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">教材版本</span></div>
+        <div class="content">
+          <div class="verhead"><span class="av" style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)">老</span><b>老大</b><span>七年级 · 上</span></div>
+          <div class="cellgroup" style="padding:0 12px">
+            <div class="verrow"><i class="sdot" style="background:#f08c3c"></i><span>语文</span><span class="v">人教部编版<span class="ar">›</span></span></div>
+            <div class="verrow"><i class="sdot" style="background:#3b6ef5"></i><span>数学</span><span class="v">沪科版 <span class="tag t-warn">暂未收录</span><span class="ar">›</span></span></div>
+            <div class="verrow"><i class="sdot" style="background:#18a978"></i><span>英语</span><span class="v">外研版<span class="ar">›</span></span></div>
+            <div class="verrow"><i class="sdot" style="background:#c2417c"></i><span>道德与法治</span><span class="v">人教部编版 <span class="tag t-warn">暂未收录</span><span class="ar">›</span></span></div>
+            <div class="verrow"><i class="sdot" style="background:#8a6a3c"></i><span>历史</span><span class="v">人教部编版 <span class="tag t-warn">暂未收录</span><span class="ar">›</span></span></div>
+            <div class="verrow off"><i class="sdot" style="background:#d9dfeb"></i><span>物理</span><span class="v">八年级起</span></div>
+            <div class="verrow off"><i class="sdot" style="background:#d9dfeb"></i><span>化学</span><span class="v">九年级</span></div>
+            <div class="verrow"><i class="sdot" style="background:#2b8fa8"></i><span>地理</span><span class="v">商务星球版 <span class="tag t-warn">暂未收录</span><span class="ar">›</span></span></div>
+            <div class="verrow"><i class="sdot" style="background:#4a9c4a"></i><span>生物</span><span class="v">苏教版 <span class="tag t-warn">暂未收录</span><span class="ar">›</span></span></div>
+          </div>
+          <p class="hint">标「暂未收录」的还查不到课本，先按默认保存，内容录入后再改。</p>
+        </div>
+        <div class="footbar"><div class="btn b-ghost">用默认，稍后再改</div><div class="btn b-primary">保存</div></div>
+      </div></div>
+      <p class="note">每行左侧学科色点、右侧当前版本；未导入内容的版本挂「暂未收录」但仍<b>可保存</b>。物理、化学按学段灰掉，七年级不可点。</p>
+    </div>
+
+    <!-- 06 版本选择 -->
+    <div class="item">
+      <div class="cap">06 版本选择<span>点「英语」后的弹层</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">教材版本</span></div>
+        <div class="content">
+          <div class="verhead"><span class="av" style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)">老</span><b>老大</b><span>七年级 · 上</span></div>
+          <div class="cellgroup" style="padding:0 12px">
+            <div class="verrow"><i class="sdot" style="background:#f08c3c"></i><span>语文</span><span class="v">人教部编版<span class="ar">›</span></span></div>
+            <div class="verrow" style="background:#f3f7ff;margin:0 -12px;padding-left:12px;padding-right:12px"><i class="sdot" style="background:#3b6ef5"></i><span>数学</span><span class="v">沪科版 <span class="tag t-warn">暂未收录</span><span class="ar">›</span></span></div>
+            <div class="verrow" style="background:#f3f7ff;margin:0 -12px;padding-left:12px;padding-right:12px"><i class="sdot" style="background:#18a978"></i><span style="font-weight:600">英语</span><span class="v" style="color:#3b6ef5">外研版<span class="ar">›</span></span></div>
+          </div>
+          <div class="overlay">
+            <div class="mask"></div>
+            <div class="sheet">
+              <h4>英语 · 七年级 · 上</h4>
+              <div class="cell" style="border-bottom:1px solid #e3e9f2"><span>外研版</span><span class="v" style="color:#3b6ef5;font-weight:700">已选</span></div>
+              <div class="cell" style="border-bottom:1px solid #e3e9f2"><span>人教版（Go for it!）</span></div>
+              <div class="cell" style="border-bottom:1px solid #e3e9f2"><span>译林版</span></div>
+              <div class="cell" style="color:#aab4c8"><span>沪教版</span><span class="v"><span class="tag t-plain">暂未收录</span></span></div>
+              <div class="cancel">取消</div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">弹层只列该学科已有课本的版本；没内容的版本放最后、灰色、点不动。选中改本地态，回上一页点「保存」才提交。</p>
+    </div>
+
+    <!-- 07 四年级 -->
+    <div class="item">
+      <div class="cap">07 教材版本<span>四年级 · 3 科</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">教材版本</span></div>
+        <div class="content">
+          <div class="verhead"><span class="av" style="background:linear-gradient(150deg,#f08c3c,#f5ac6b)">老</span><b>老二</b><span>四年级 · 上</span></div>
+          <div class="cellgroup" style="padding:0 12px">
+            <div class="verrow"><i class="sdot" style="background:#f08c3c"></i><span>语文</span><span class="v">人教部编版<span class="ar">›</span></span></div>
+            <div class="verrow"><i class="sdot" style="background:#3b6ef5"></i><span>数学</span><span class="v">苏教版 <span class="tag t-warn">暂未收录</span><span class="ar">›</span></span></div>
+            <div class="verrow"><i class="sdot" style="background:#18a978"></i><span>英语</span><span class="v">人教 PEP <span class="tag t-warn">暂未收录</span><span class="ar">›</span></span></div>
+          </div>
+          <div class="cellgroup" style="padding:14px">
+            <div style="font-size:12.5px;color:#5d6b85;line-height:1.8">小学只有语文、数学、英语三科；道德与法治、历史、地理、生物、物理、化学上初中才出现。</div>
+          </div>
+        </div>
+        <div class="footbar"><div class="btn b-ghost">用默认，稍后再改</div><div class="btn b-primary">保存</div></div>
+      </div></div>
+      <p class="note">按学段收窄：小学只列三科，初中列九科。最后一格说明是设计稿新拟，若嫌啰嗦可以删掉，只留三行。</p>
+    </div>
+
+    <!-- 08 保存成功 -->
+    <div class="item">
+      <div class="cap">08 保存成功<span>轻提示</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">教材版本</span></div>
+        <div class="content">
+          <div class="verhead"><span class="av" style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)">老</span><b>老大</b><span>七年级 · 上</span></div>
+          <div class="cellgroup" style="padding:0 12px">
+            <div class="verrow"><i class="sdot" style="background:#f08c3c"></i><span>语文</span><span class="v">人教部编版<span class="ar">›</span></span></div>
+            <div class="verrow"><i class="sdot" style="background:#3b6ef5"></i><span>数学</span><span class="v">沪科版 <span class="tag t-warn">暂未收录</span><span class="ar">›</span></span></div>
+            <div class="verrow"><i class="sdot" style="background:#18a978"></i><span>英语</span><span class="v">外研版<span class="ar">›</span></span></div>
+          </div>
+          <div class="toast">已保存</div>
+        </div>
+        <div class="footbar"><div class="btn b-ghost">用默认，稍后再改</div><div class="btn b-primary">保存</div></div>
+      </div></div>
+      <p class="note">保存成功用 1.5 秒轻提示，不弹对话框；首次模式下保存完直接回首页，不再多一次点击。</p>
+    </div>
+
+  </div>
+
+  <!-- B 首页 -->
+  <div class="sec-head"><span class="no">04</span><h2>首页</h2><span class="desc">6 屏</span></div>
+  <p class="sec-note">M0 首页只有孩子切换条和家长身份小字；打卡条、功能入口、最近记录按约定不画，留到 M1–M3。</p>
+  <div class="grid">
+
+    <!-- 09 家长两孩 -->
+    <div class="item">
+      <div class="cap">09 首页<span>家长身份 · 两个孩子</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="hometop">
+            <span class="pflag"><i></i>家长身份</span>
+            <span class="homehint">点孩子可切换</span>
+          </div>
+          <div class="childrow">
+            <div class="childcard on">
+              <span class="ck">✓</span>
+              <span class="av" style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)">老</span>
+              <b>老大</b><span>七年级 · 上</span>
+            </div>
+            <div class="childcard">
+              <span class="av" style="background:linear-gradient(150deg,#f08c3c,#f5ac6b)">老</span>
+              <b>老二</b><span>四年级 · 上</span>
+            </div>
+            <div class="addcard"><b>+</b><span>添加</span></div>
+          </div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="tabs"><div class="on">首页</div><div>听写</div><div>错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">切换条做成横向大卡，比小圆点更容易点。下方留白是当前真实状态，<b>不放假入口</b>；打卡条、功能入口、最近记录等 M1–M3 按方案文档的位置补。</p>
+    </div>
+
+    <!-- 10 孩子身份 -->
+    <div class="item">
+      <div class="cap">10 首页<span>孩子身份</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="hometop"><span></span><span class="homehint">点孩子可切换</span></div>
+          <div class="childrow">
+            <div class="childcard on">
+              <span class="ck">✓</span>
+              <span class="av" style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)">老</span>
+              <b>老大</b><span>七年级 · 上</span>
+            </div>
+            <div class="childcard">
+              <span class="av" style="background:linear-gradient(150deg,#f08c3c,#f5ac6b)">老</span>
+              <b>老二</b><span>四年级 · 上</span>
+            </div>
+          </div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="tabs"><div class="on">首页</div><div>听写</div><div>错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">孩子身份没有「家长身份」小标，也没有「添加」；点孩子只切换。孩子看不到任何设置入口。</p>
+    </div>
+
+    <!-- 11 单孩子 -->
+    <div class="item">
+      <div class="cap">11 首页<span>只有一个孩子</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="hometop"><span class="pflag"><i></i>家长身份</span><span></span></div>
+          <div class="childrow">
+            <div class="childcard on">
+              <span class="ck">✓</span>
+              <span class="av" style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)">老</span>
+              <b>老大</b><span>七年级 · 上</span>
+            </div>
+            <div class="addcard"><b>+</b><span>添加</span></div>
+          </div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="tabs"><div class="on">首页</div><div>听写</div><div>错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">一个孩子时不显示勾选角标也行；「+」保留，方便加老二。切换条始终可横向滚动，不折行。</p>
+    </div>
+
+    <!-- 12 空态 -->
+    <div class="item">
+      <div class="cap">12 首页空态<span>孩子被删光</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="empty">
+            <div class="illus"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+            <p>先把孩子加进来。</p>
+            <div class="btn b-primary">开始</div>
+          </div>
+        </div>
+        <div class="tabs"><div class="on">首页</div><div>听写</div><div>错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">家庭还在、孩子删到 0 个时用这个状态，文案与首次进入一致；不自动跳页，点「开始」再进添加孩子。</p>
+    </div>
+
+    <!-- 13 切换弹层 家长 -->
+    <div class="item">
+      <div class="cap">13 切换孩子<span>家长身份</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="hometop"><span class="pflag"><i></i>家长身份</span><span></span></div>
+          <div class="childrow">
+            <div class="childcard on"><span class="ck">✓</span><span class="av" style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)">老</span><b>老大</b><span>七年级 · 上</span></div>
+            <div class="childcard"><span class="av" style="background:linear-gradient(150deg,#f08c3c,#f5ac6b)">老</span><b>老二</b><span>四年级 · 上</span></div>
+          </div>
+          <div class="overlay">
+            <div class="mask"></div>
+            <div class="sheet">
+              <h4>切换孩子</h4>
+              <div class="cell" style="border-bottom:1px solid #e3e9f2"><span>老大</span><span class="v">七年级 · 上</span><span style="color:#3b6ef5;font-size:12px;font-weight:700">当前</span></div>
+              <div class="cell" style="border-bottom:1px solid #e3e9f2"><span>老二</span><span class="v">四年级 · 上</span></div>
+              <div class="cell newchild" style="border-bottom:1px solid #e3e9f2">添加孩子</div>
+              <div class="cancel">取消</div>
+            </div>
+          </div>
+        </div>
+        <div class="tabs"><div class="on">首页</div><div>听写</div><div>错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">家长才有「添加孩子」一行；「当前」标在正在用的孩子上。切换只改本机 <code>currentChildId</code>，不发请求。</p>
+    </div>
+
+    <!-- 14 切换弹层 孩子 -->
+    <div class="item">
+      <div class="cap">14 切换孩子<span>孩子身份</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="hometop"><span></span><span></span></div>
+          <div class="childrow">
+            <div class="childcard on"><span class="ck">✓</span><span class="av" style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)">老</span><b>老大</b><span>七年级 · 上</span></div>
+            <div class="childcard"><span class="av" style="background:linear-gradient(150deg,#f08c3c,#f5ac6b)">老</span><b>老二</b><span>四年级 · 上</span></div>
+          </div>
+          <div class="overlay">
+            <div class="mask"></div>
+            <div class="sheet">
+              <h4>切换孩子</h4>
+              <div class="cell" style="border-bottom:1px solid #e3e9f2"><span>老大</span><span class="v">七年级 · 上</span><span style="color:#3b6ef5;font-size:12px;font-weight:700">当前</span></div>
+              <div class="cell" style="border-bottom:1px solid #e3e9f2"><span>老二</span><span class="v">四年级 · 上</span></div>
+              <div class="cancel">取消</div>
+            </div>
+          </div>
+        </div>
+        <div class="tabs"><div class="on">首页</div><div>听写</div><div>错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">孩子身份去掉「添加孩子」；其余一致。孩子切换后，后续页面的数据都按新孩子取。</p>
+    </div>
+
+  </div>
+
+  <!-- C 我的与设置 -->
+  <div class="sec-head"><span class="no">05</span><h2>我的与设置</h2><span class="desc">8 屏</span></div>
+  <p class="sec-note">家长有档案、版本、口令、关于；孩子只有切换和关于。错因标签、家长视图、订阅分别等 M2、M3、M7。</p>
+  <div class="grid">
+
+    <!-- 15 我的 家长 -->
+    <div class="item">
+      <div class="cap">15 我的<span>家长身份</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="mehero">
+            <span class="av" style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)">老</span>
+            <div><b>老大</b><span>七年级 · 上学期</span></div>
+            <span style="margin-left:auto;font-size:12px;color:#3b6ef5;font-weight:600">切换</span>
+          </div>
+          <div class="cellgroup">
+            <div class="cell"><span>孩子档案</span><span class="v"><span class="ar">›</span></span></div>
+            <div class="cell"><span>教材版本</span><span class="v">英语 外研版<span class="ar">›</span></span></div>
+            <div class="cell"><span>家长口令</span><span class="v">未设置<span class="ar">›</span></span></div>
+          </div>
+          <div class="cellgroup">
+            <div class="cell"><span>关于与隐私说明</span><span class="v"><span class="ar">›</span></span></div>
+          </div>
+        </div>
+        <div class="tabs"><div>首页</div><div>听写</div><div>错题本</div><div class="on">我的</div></div>
+      </div></div>
+      <p class="note">顶部显示当前孩子，右侧「切换」等价于首页点孩子。「家长口令」后面直接显示状态（未设置/已设置），不用点进去才知道。</p>
+    </div>
+
+    <!-- 16 我的 孩子 -->
+    <div class="item">
+      <div class="cap">16 我的<span>孩子身份</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="mehero">
+            <span class="av" style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)">老</span>
+            <div><b>老大</b><span>七年级 · 上学期</span></div>
+          </div>
+          <div class="cellgroup">
+            <div class="cell"><span>切换到另一个孩子</span><span class="v">老二<span class="ar">›</span></span></div>
+            <div class="cell"><span>切换为家长</span><span class="v"><span class="ar">›</span></span></div>
+          </div>
+          <div class="cellgroup">
+            <div class="cell"><span>关于与隐私说明</span><span class="v"><span class="ar">›</span></span></div>
+          </div>
+          <div style="margin-top:6px;font-size:11.5px;color:#aab4c8;text-align:center;line-height:1.7">孩子身份看不到档案、教材版本和家长视图</div>
+        </div>
+        <div class="tabs"><div>首页</div><div>听写</div><div>错题本</div><div class="on">我的</div></div>
+      </div></div>
+      <p class="note">只留四项。底部那行灰字是给家长看的解释，孩子也能看到，措辞可按需要再收。</p>
+    </div>
+
+    <!-- 17 孩子档案 -->
+    <div class="item">
+      <div class="cap">17 孩子档案<span>家长 · 编辑</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">孩子档案</span></div>
+        <div class="content">
+          <div class="cellgroup">
+            <div class="cell"><span>昵称</span><span class="v">老大<span class="ar">›</span></span></div>
+            <div class="cell"><span>年级</span><span class="v">七年级<span class="ar">›</span></span></div>
+            <div class="cell"><span>学期</span><span class="v">上学期<span class="ar">›</span></span></div>
+          </div>
+          <div class="cellgroup">
+            <div class="cell"><span>添加孩子</span><span class="v"><span class="ar">›</span></span></div>
+            <div class="cell danger"><span>删除这个孩子</span></div>
+          </div>
+        </div>
+        <div class="footbar"><div class="btn b-primary">保存</div></div>
+      </div></div>
+      <p class="note">改年级、学期不自动改教材版本，回「教材版本」页重新带默认值即可；删除走 18 的确认弹窗。</p>
+    </div>
+
+    <!-- 18 删除确认 -->
+    <div class="item">
+      <div class="cap">18 删除孩子<span>二次确认</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">孩子档案</span></div>
+        <div class="content">
+          <div class="cellgroup">
+            <div class="cell"><span>昵称</span><span class="v">老大<span class="ar">›</span></span></div>
+            <div class="cell"><span>年级</span><span class="v">七年级<span class="ar">›</span></span></div>
+            <div class="cell"><span>学期</span><span class="v">上学期<span class="ar">›</span></span></div>
+          </div>
+          <div class="cellgroup"><div class="cell danger"><span>删除这个孩子</span></div></div>
+          <div class="dialogwrap">
+            <div class="mask"></div>
+            <div class="dialog">
+              <h5>删除老大？</h5>
+              <p>该孩子的听写、错题、打卡记录会一起删除</p>
+              <div class="acts"><div>取消</div><div class="warn">删除</div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">文案照 M0 4.3 原文。删除是软删；删完家里没孩子就回首页空态（12），不会自动退出家庭。</p>
+    </div>
+
+    <!-- 19 口令设置 -->
+    <div class="item">
+      <div class="cap">19 家长口令<span>设置</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">家长口令</span></div>
+        <div class="content">
+          <div class="pinwrap">
+            <div class="t">设置 4 位数字，从孩子身份切回家长时要输入</div>
+            <div class="pin"><i class="f">●</i><i class="f">●</i><i class="f">●</i><i class="cur"></i></div>
+            <div class="pintip" style="margin-top:2px">再输一次</div>
+            <div class="pin"><i class="f">●</i><i class="f">●</i><i></i><i></i></div>
+            <div class="pintip">口令只存在本机。忘了可以删掉小程序重新打开，回到家长身份，服务器上的数据不受影响。</div>
+          </div>
+        </div>
+        <div class="footbar"><div class="btn b-primary">保存并开启</div></div>
+      </div></div>
+      <p class="note">第二行是确认输入；两次不一致提示「两次输入不一样。」。设过之后本页变成「修改 / 关闭」，关闭见 21。</p>
+    </div>
+
+    <!-- 20 口令校验 -->
+    <div class="item">
+      <div class="cap">20 家长口令<span>校验 · 错误态</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">输入家长口令</span></div>
+        <div class="content">
+          <div class="pinwrap" style="padding-top:40px">
+            <div class="t">切换到家长身份需要口令</div>
+            <div class="pin"><i class="f">●</i><i class="f">●</i><i class="f">●</i><i class="f">●</i></div>
+            <div class="pinerr">口令不对，再试一次。</div>
+            <div class="pintip" style="margin-top:30px">想不起来就返回孩子的页面；删掉小程序重新打开，也会回到家长身份。</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">不锁定、不弹窗，错误只在本行提示；校验在本地完成，不发请求。</p>
+    </div>
+
+    <!-- 21 关闭口令 -->
+    <div class="item">
+      <div class="cap">21 家长口令<span>关闭确认</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">家长口令</span></div>
+        <div class="content">
+          <div class="cellgroup" style="margin-top:4px">
+            <div class="cell"><span>修改口令</span><span class="v"><span class="ar">›</span></span></div>
+            <div class="cell"><span>关闭口令</span><span class="v">已开启<span class="ar">›</span></span></div>
+          </div>
+          <div class="dialogwrap">
+            <div class="mask"></div>
+            <div class="dialog">
+              <h5>关闭家长口令？</h5>
+              <p>关闭后，从孩子身份切回家长不再需要输入</p>
+              <div class="acts"><div>取消</div><div class="warn">关闭</div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">关闭前要先输当前口令；确认后只清本机字段，服务器数据不动。弹窗文案是设计稿新拟，待确认。</p>
+    </div>
+
+    <!-- 22 关于 -->
+    <div class="item">
+      <div class="cap">22 关于与隐私说明</div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">关于与隐私说明</span></div>
+        <div class="content">
+          <div class="abouthero">
+            <div class="logo"></div>
+            <b>小程序名待定</b>
+            <span>版本 0.1.0</span>
+          </div>
+          <div class="aboutcard">
+            <h6>我们收集什么</h6>
+            <p>只收集孩子的昵称、年级、学期，用来显示档案和挑内容范围。不收集手机号、真实姓名、学校、班级。</p>
+          </div>
+          <div class="aboutcard">
+            <h6>相册与摄像头</h6>
+            <p>错题拍照会用到，只在你点对应按钮时调用；当前版本还没有这个功能。</p>
+          </div>
+          <div class="aboutcard">
+            <h6>保存到相册</h6>
+            <p>分享学习记录时把图片存到相册，同样只在你点「分享」后发生。</p>
+            <div class="kv"><span>数据存放</span><span>本机与自己的服务器</span></div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">名称未定（00 第 10 节第 10 项），先占位。三条对应 M0 5.6；正式发布前按实际权限再收一遍措辞。</p>
+    </div>
+
+  </div>
+
+  <!-- D 占位与异常 -->
+  <div class="sec-head"><span class="no">06</span><h2>占位与异常</h2><span class="desc">3 屏</span></div>
+  <p class="sec-note">听写、错题本本期只放一句占位；网络失败给重试，不留白屏。</p>
+  <div class="grid">
+
+    <!-- 23 听写占位 -->
+    <div class="item">
+      <div class="cap">23 听写<span>占位页</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content plain">
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;color:#5d6b85">这部分还在做。</div>
+        </div>
+        <div class="tabs"><div>首页</div><div class="on">听写</div><div>错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">只一句话，不加按钮和插图，避免半成品入口。文案是设计稿新拟，待确认。</p>
+    </div>
+
+    <!-- 24 错题本占位 -->
+    <div class="item">
+      <div class="cap">24 错题本<span>占位页</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content plain">
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;color:#5d6b85">这部分还在做。</div>
+        </div>
+        <div class="tabs"><div>首页</div><div>听写</div><div class="on">错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">与听写同一句，减少两页维护；M2 开工时整页替换。</p>
+    </div>
+
+    <!-- 25 网络失败 -->
+    <div class="item">
+      <div class="cap">25 网络失败<span>不静默吞错</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="netfail">
+            <div class="ring">!</div>
+            <p>网络不太好，请再试一次</p>
+            <div class="btn b-primary">重试</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">文案取自 85 4.2。请求失败停在当前页给重试，不跳空白页、不自动重放写操作。</p>
+    </div>
+
+  </div>
+
+  <!-- 组件库 -->
+  <div class="sec-head"><span class="no">07</span><h2>组件清单</h2><span class="desc">7 个自写组件</span></div>
+  <p class="sec-note">不引 UI 库，下面这些够 M0 用；样式全走 tokens。</p>
+  <div class="comp">
+    <div class="card">
+      <h3>孩子卡 ChildCard</h3>
+      <div class="cmp-demo" style="display:flex;gap:10px">
+        <div class="childcard on" style="width:140px"><span class="ck">✓</span><span class="av" style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)">老</span><b>老大</b><span>七年级 · 上</span></div>
+      </div>
+      <p>选中态、序号取色、昵称首字；点击抛事件，切换逻辑留在页面。</p>
+    </div>
+    <div class="card">
+      <h3>版本行 VerRow</h3>
+      <div class="cmp-demo" style="padding:0 12px">
+        <div class="verrow"><i class="sdot" style="background:#18a978"></i><span>英语</span><span class="v">外研版 <span class="tag t-warn">暂未收录</span><span class="ar">›</span></span></div>
+      </div>
+      <p>学科色点 + 名称 + 版本 + 可选标签；不可用时整行降透明度。</p>
+    </div>
+    <div class="card">
+      <h3>底部弹层 Sheet</h3>
+      <div class="cmp-demo" style="background:#e9edf6;border-radius:8px;padding:0;overflow:hidden">
+        <div class="sheet" style="box-shadow:none">
+          <div class="cell" style="padding:12px 14px;border-bottom:1px solid #e3e9f2"><span>老大</span><span class="v">当前</span></div>
+          <div class="cell" style="padding:12px 14px"><span>老二</span></div>
+        </div>
+      </div>
+      <p>孩子切换、版本选择共用；标题 + 行 + 取消，点遮罩关闭。</p>
+    </div>
+    <div class="card">
+      <h3>确认弹窗 Dialog</h3>
+      <div class="cmp-demo" style="padding:0;background:#e9edf6;border-radius:8px">
+        <div class="dialog" style="box-shadow:none">
+          <h5 style="margin-top:14px">删除老大？</h5>
+          <p style="margin-bottom:12px">记录会一起删除</p>
+          <div class="acts"><div style="padding:10px">取消</div><div class="warn" style="padding:10px">删除</div></div>
+        </div>
+      </div>
+      <p>删除孩子、关闭口令共用；危险操作按钮染红。</p>
+    </div>
+    <div class="card">
+      <h3>口令输入 Passcode</h3>
+      <div class="cmp-demo" style="padding:10px">
+        <div class="pin" style="margin:6px 0"><i class="f">●</i><i class="f">●</i><i class="cur"></i><i></i></div>
+      </div>
+      <p>4 格，原生数字键盘；错误态只改下方一行文字，不抖屏。</p>
+    </div>
+    <div class="card">
+      <h3>空状态与插画 Empty</h3>
+      <div class="cmp-demo" style="text-align:center;padding:10px">
+        <div class="illus" style="transform:scale(.72);margin:0 auto 4px"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+        <div style="font-size:14px;font-weight:700">先把孩子加进来。</div>
+      </div>
+      <p>两本书 + 两个圆点的纯 CSS 插画，不引图片资源，包体不涨。</p>
+    </div>
+    <div class="card">
+      <h3>轻提示 Toast</h3>
+      <div class="cmp-demo" style="text-align:center;padding:14px">
+        <span style="background:rgba(31,42,68,.88);color:#fff;font-size:12.5px;padding:8px 16px;border-radius:9px">已保存</span>
+      </div>
+      <p>1.5 秒自动消失，只用于保存成功这类不需要决策的结果。</p>
+    </div>
+  </div>
+
+  <!-- 待确认 -->
+  <div class="sec-head"><span class="no">08</span><h2>这版等你点头</h2><span class="desc">改起来都只动一处</span></div>
+  <div class="card" style="max-width:900px">
+    <div class="cell"><span>色系</span><span class="v" style="text-align:right">沿用方案页的蓝 + 紫渐变；想更克制可以把渐变换成纯色</span></div>
+    <div class="cell"><span>首页留白</span><span class="v" style="text-align:right">M0 只有切换条，下面故意留空；M1 起按 16 号说明的位置填</span></div>
+    <div class="cell"><span>孩子卡尺寸</span><span class="v" style="text-align:right">152px 宽，两个孩子刚好一屏，三个起横向滚动</span></div>
+    <div class="cell"><span>新拟文案</span><span class="v" style="text-align:right">正在准备… / 点孩子可切换 / 先给孩子取个名字。/ 两次输入不一样。/ 这部分还在做。/ 关闭口令那句</span></div>
+    <div class="cell"><span>待定</span><span class="v" style="text-align:right">小程序名称、图标、是否加轻量插画</span></div>
+  </div>
+
+  <footer>
+    M0 界面设计 · 2026-11-27 · 25 屏 · 依据 M0 文档、M0 开工方案第 2 节与根目录方案页的视觉风格。<br>
+    错因标签、家长视图、订阅、背诵、速查均未画入口，等对应模块开工时再补；听写、错题本只有占位。
+  </footer>
+
+</div>
+</body>
+</html>

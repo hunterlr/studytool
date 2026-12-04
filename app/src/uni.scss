@@ -1,0 +1,9 @@
+// uni.scss 会被注入到每个页面的样式里，只放 SCSS 变量，不要放具体样式或相对路径 @import。
+// 全局样式（CSS 变量、按钮、卡片）在 App.vue 里统一引入 styles/tokens.scss。
+$uni-color-primary: #3b6ef5;
+$uni-color-success: #18a978;
+$uni-color-warning: #f08c3c;
+$uni-color-error: #e5484d;
+$uni-text-color: #1f2a44;
+$uni-text-color-grey: #5d6b85;
+$uni-bg-color: #f7f9fd;

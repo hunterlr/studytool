@@ -1,0 +1,165 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": { "navigationBarTitleText": "家庭学习", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/dictation/index",
+      "style": { "navigationBarTitleText": "听写", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/dictation/range",
+      "style": { "navigationBarTitleText": "选范围" }
+    },
+    {
+      "path": "pages/dictation/run",
+      "style": { "navigationBarTitleText": "听写" }
+    },
+    {
+      "path": "pages/dictation/result",
+      "style": { "navigationBarTitleText": "结果" }
+    },
+    {
+      "path": "pages/dictation/wrong",
+      "style": { "navigationBarTitleText": "错词本" }
+    },
+    {
+      "path": "pages/mistakes/index",
+      "style": { "navigationBarTitleText": "错题本", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/mistakes/edit",
+      "style": { "navigationBarTitleText": "录入错题" }
+    },
+    {
+      "path": "pages/mistakes/detail",
+      "style": { "navigationBarTitleText": "错题" }
+    },
+    {
+      "path": "pages/settings/reason-tags",
+      "style": { "navigationBarTitleText": "错因标签" }
+    },
+    {
+      "path": "pages/records/index",
+      "style": { "navigationBarTitleText": "我的记录" }
+    },
+    {
+      "path": "pages/share/index",
+      "style": { "navigationBarTitleText": "分享" }
+    },
+    {
+      "path": "pages/parent/index",
+      "style": { "navigationBarTitleText": "家长视图" }
+    },
+    {
+      "path": "pages/review/index",
+      "style": { "navigationBarTitleText": "背诵复习" }
+    },
+    {
+      "path": "pages/review/card",
+      "style": { "navigationBarTitleText": "单词卡" }
+    },
+    {
+      "path": "pages/review/poems",
+      "style": { "navigationBarTitleText": "古诗文默写" }
+    },
+    {
+      "path": "pages/review/recite",
+      "style": { "navigationBarTitleText": "默写" }
+    },
+    {
+      "path": "pages/review/result",
+      "style": { "navigationBarTitleText": "默写结果" }
+    },
+    {
+      "path": "pages/review/wrong",
+      "style": { "navigationBarTitleText": "错词复听" }
+    },
+    {
+      "path": "pages/me/index",
+      "style": { "navigationBarTitleText": "我的", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/cards/index",
+      "style": { "navigationBarTitleText": "速查", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/cards/list",
+      "style": { "navigationBarTitleText": "速查" }
+    },
+    {
+      "path": "pages/cards/detail",
+      "style": { "navigationBarTitleText": "卡片" }
+    },
+    {
+      "path": "pages/cards/search",
+      "style": { "navigationBarTitleText": "搜索" }
+    },
+    {
+      "path": "pages/setup/index",
+      "style": { "navigationBarTitleText": "开始" }
+    },
+    {
+      "path": "pages/child/edit",
+      "style": { "navigationBarTitleText": "孩子档案" }
+    },
+    {
+      "path": "pages/settings/textbooks",
+      "style": { "navigationBarTitleText": "教材版本" }
+    },
+    {
+      "path": "pages/settings/passcode",
+      "style": { "navigationBarTitleText": "家长口令" }
+    },
+    {
+      "path": "pages/about/index",
+      "style": { "navigationBarTitleText": "关于与隐私说明" }
+    }
+  ],
+  "globalStyle": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "家庭学习",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f7f9fd"
+  },
+  "tabBar": {
+    "color": "#9aa5bb",
+    "selectedColor": "#3b6ef5",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tab/home.png",
+        "selectedIconPath": "static/tab/home-on.png"
+      },
+      {
+        "pagePath": "pages/dictation/index",
+        "text": "听写",
+        "iconPath": "static/tab/dictation.png",
+        "selectedIconPath": "static/tab/dictation-on.png"
+      },
+      {
+        "pagePath": "pages/cards/index",
+        "text": "速查",
+        "iconPath": "static/tab/cards.png",
+        "selectedIconPath": "static/tab/cards-on.png"
+      },
+      {
+        "pagePath": "pages/mistakes/index",
+        "text": "错题本",
+        "iconPath": "static/tab/mistakes.png",
+        "selectedIconPath": "static/tab/mistakes-on.png"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的",
+        "iconPath": "static/tab/me.png",
+        "selectedIconPath": "static/tab/me-on.png"
+      }
+    ]
+  }
+}

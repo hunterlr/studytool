@@ -1,0 +1,329 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// 全局内容：导入脚本写入，客户端只读
+model Edition {
+  id        String     @id @default(uuid()) @db.Char(36)
+  subject   String     @db.VarChar(8)
+  name      String     @db.VarChar(40)
+  publisher String     @db.VarChar(80)
+  textbooks Textbook[]
+
+  @@unique([subject, name])
+  @@map("st_editions")
+}
+
+model Textbook {
+  id        String  @id @default(uuid()) @db.Char(36)
+  subject   String  @db.VarChar(8)
+  editionId String  @map("edition_id") @db.Char(36)
+  grade     Int
+  term      String  @db.VarChar(2)
+  revision  String  @db.VarChar(20)
+  title     String  @db.VarChar(120)
+  edition   Edition @relation(fields: [editionId], references: [id])
+  units     Unit[]
+  lessons   Lesson[]
+  words     Word[]
+
+  @@unique([subject, grade, term, editionId, revision])
+  @@map("st_textbooks")
+}
+
+model Unit {
+  id         String   @id @default(uuid()) @db.Char(36)
+  textbookId String   @map("textbook_id") @db.Char(36)
+  no         Int
+  title      String   @db.VarChar(80)
+  textbook   Textbook @relation(fields: [textbookId], references: [id])
+  lessons    Lesson[]
+
+  @@index([textbookId])
+  @@index([textbookId, title])
+  @@map("st_units")
+}
+
+model Lesson {
+  id         String   @id @default(uuid()) @db.Char(36)
+  textbookId String   @map("textbook_id") @db.Char(36)
+  unitId     String   @map("unit_id") @db.Char(36)
+  no         Int
+  title      String   @db.VarChar(80)
+  wordCount  Int      @default(0) @map("word_count")
+  textbook   Textbook @relation(fields: [textbookId], references: [id])
+  unit       Unit     @relation(fields: [unitId], references: [id])
+  words      Word[]
+
+  @@index([textbookId])
+  @@index([unitId])
+  @@map("st_lessons")
+}
+
+model Word {
+  id         String  @id @default(uuid()) @db.Char(36)
+  lessonId   String  @map("lesson_id") @db.Char(36)
+  textbookId String  @map("textbook_id") @db.Char(36)
+  subject    String  @db.VarChar(8)
+  order      Int
+  text       String  @db.VarChar(200)
+  pinyin     String? @db.VarChar(200)
+  phonetic   String? @db.VarChar(120)
+  meaning    String? @db.VarChar(300)
+  sentence   String? @db.VarChar(500)
+  answers    Json?
+  hint       String? @db.VarChar(300)
+  audioPath  String? @map("audio_path") @db.VarChar(255)
+  lesson     Lesson  @relation(fields: [lessonId], references: [id])
+  textbook   Textbook @relation(fields: [textbookId], references: [id])
+
+  @@index([lessonId])
+  @@map("st_words")
+}
+
+model ImportLog {
+  id            String   @id @default(uuid()) @db.Char(36)
+  file          String   @db.VarChar(255)
+  target        String   @db.VarChar(20)
+  textbookTitle String   @map("textbook_title") @db.VarChar(120)
+  count         Int
+  at            DateTime @default(now()) @db.DateTime(3)
+  by            String   @db.VarChar(40)
+
+  @@index([at])
+  @@map("st_import_log")
+}
+
+// 家庭数据
+model Family {
+  id          String       @id @default(uuid()) @db.Char(36)
+  name        String?      @db.VarChar(40)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.DateTime(3)
+  members     Member[]
+  children    Child[]
+  entitlement Entitlement?
+
+  @@map("st_families")
+}
+
+model Member {
+  id        String   @id @default(uuid()) @db.Char(36)
+  familyId  String   @map("family_id") @db.Char(36)
+  openid    String   @unique @db.VarChar(64)
+  role      String   @db.VarChar(10)
+  childId   String?  @map("child_id") @db.Char(36)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  family    Family   @relation(fields: [familyId], references: [id])
+
+  @@index([familyId])
+  @@map("st_members")
+}
+
+model Child {
+  id         String   @id @default(uuid()) @db.Char(36)
+  familyId   String   @map("family_id") @db.Char(36)
+  nickname   String   @db.VarChar(20)
+  grade      Int
+  term       String   @db.VarChar(2)
+  enrollYear Int      @map("enroll_year")
+  textbooks  Json
+  createdAt  DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  deleted    Boolean  @default(false)
+  family     Family   @relation(fields: [familyId], references: [id])
+
+  dictationSessions DictationSession[]
+  wrongWords        WrongWord[]
+  mistakes          Mistake[]
+  checkins          Checkin[]
+  reviewItems       ReviewItem[]
+
+  @@index([familyId])
+  @@map("st_children")
+}
+
+model Entitlement {
+  id       String   @id @default(uuid()) @db.Char(36)
+  familyId String   @unique @map("family_id") @db.Char(36)
+  plan     String   @db.VarChar(10)
+  startAt  DateTime @map("start_at") @db.DateTime(3)
+  expireAt DateTime @map("expire_at") @db.DateTime(3)
+  source   String?  @db.VarChar(20)
+  family   Family   @relation(fields: [familyId], references: [id])
+
+  @@map("st_entitlements")
+}
+
+// 听写：一次完成的记录与错词
+model DictationSession {
+  id         String   @id @default(uuid()) @db.Char(36)
+  familyId   String   @map("family_id") @db.Char(36)
+  childId    String   @map("child_id") @db.Char(36)
+  subject    String   @db.VarChar(8)
+  textbookId String   @map("textbook_id") @db.Char(36)
+  lessonIds  Json     @map("lesson_ids")
+  mode       String   @db.VarChar(10)
+  inputMode  String   @map("input_mode") @db.VarChar(10)
+  total      Int
+  correct    Int
+  wrong      Int
+  hinted     Int
+  items      Json
+  finishedAt DateTime @default(now()) @map("finished_at") @db.DateTime(3)
+  child      Child    @relation(fields: [childId], references: [id])
+
+  @@index([familyId, childId, finishedAt])
+  @@map("st_dictation_sessions")
+}
+
+model WrongWord {
+  id            String   @id @default(uuid()) @db.Char(36)
+  familyId      String   @map("family_id") @db.Char(36)
+  childId       String   @map("child_id") @db.Char(36)
+  wordId        String   @map("word_id") @db.Char(36)
+  subject       String   @db.VarChar(8)
+  text          String   @db.VarChar(200)
+  wrongCount    Int      @default(0) @map("wrong_count")
+  correctStreak Int      @default(0) @map("correct_streak")
+  lastWrongAt   DateTime @map("last_wrong_at") @db.DateTime(3)
+  nextReviewAt  DateTime @map("next_review_at") @db.DateTime(3)
+  mastered      Boolean  @default(false)
+  child         Child    @relation(fields: [childId], references: [id])
+
+  @@unique([childId, wordId])
+  @@index([familyId, childId, mastered])
+  @@map("st_wrong_words")
+}
+
+// 错题本：手动录入 + 图片 + 错因标签
+model Mistake {
+  id            String    @id @default(uuid()) @db.Char(36)
+  familyId      String    @map("family_id") @db.Char(36)
+  childId       String    @map("child_id") @db.Char(36)
+  subject       String    @db.VarChar(8)
+  images        Json
+  stem          String?   @db.Text
+  myAnswer      String?   @map("my_answer") @db.Text
+  correctAnswer String?   @map("correct_answer") @db.Text
+  reasonTag     String    @map("reason_tag") @db.VarChar(20)
+  hint          String?   @db.Text
+  hintSource    String?   @map("hint_source") @db.VarChar(10)
+  status        String    @db.VarChar(10)
+  redoStreak    Int       @default(0) @map("redo_streak")
+  dueAt         DateTime? @map("due_at") @db.DateTime(3)
+  redoLog       Json      @map("redo_log")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.DateTime(3)
+  deleted       Boolean   @default(false)
+  child         Child     @relation(fields: [childId], references: [id])
+
+  @@index([familyId, childId, status, dueAt])
+  @@map("st_mistakes")
+}
+
+model MistakeFile {
+  id        String   @id @default(uuid()) @db.Char(36)
+  familyId  String   @map("family_id") @db.Char(36)
+  kind      String   @db.VarChar(10)
+  path      String   @db.VarChar(255)
+  mime      String   @db.VarChar(60)
+  size      Int
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+  @@index([familyId, kind])
+  @@map("st_files")
+}
+
+model ReasonTag {
+  id       String  @id @default(uuid()) @db.Char(36)
+  familyId String  @map("family_id") @db.Char(36)
+  name     String  @db.VarChar(20)
+  order    Int     @default(0)
+  deleted  Boolean @default(false)
+
+  @@unique([familyId, name])
+  @@map("st_reason_tags")
+}
+
+// 打卡：当天有任何一项活动就算一天
+model Checkin {
+  id          String @id @default(uuid()) @db.Char(36)
+  familyId    String @map("family_id") @db.Char(36)
+  childId     String @map("child_id") @db.Char(36)
+  date        String @db.Char(10)
+  dictation   Int    @default(0)
+  recite      Int    @default(0)
+  mistakeRedo Int    @default(0) @map("mistake_redo")
+  child       Child  @relation(fields: [childId], references: [id])
+
+  @@unique([familyId, childId, date])
+  @@map("st_checkins")
+}
+
+// 背诵：间隔复习项与古诗文内容
+model ReviewItem {
+  id         String   @id @default(uuid()) @db.Char(36)
+  familyId   String   @map("family_id") @db.Char(36)
+  childId    String   @map("child_id") @db.Char(36)
+  itemType   String   @map("item_type") @db.VarChar(10)
+  refId      String   @map("ref_id") @db.Char(36)
+  step       Int      @default(0)
+  dueAt      DateTime? @map("due_at") @db.DateTime(3)
+  mastered   Boolean  @default(false)
+  lastResult String?  @map("last_result") @db.VarChar(10)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+  child      Child    @relation(fields: [childId], references: [id])
+
+  @@unique([childId, itemType, refId])
+  @@index([familyId, childId, mastered, dueAt])
+  @@map("st_review_items")
+}
+
+model Poem {
+  id         String  @id @default(uuid()) @db.Char(36)
+  title      String  @db.VarChar(60)
+  author     String? @db.VarChar(30)
+  grade      Int
+  term       String  @db.VarChar(2)
+  textbookId String? @map("textbook_id") @db.Char(36)
+  lines      Json
+  keywords   Json
+
+  @@index([grade, term])
+  @@map("st_poems")
+}
+
+model Card {
+  id        String   @id @default(uuid()) @db.Char(36)
+  subject   String   @db.VarChar(8)
+  grade     Int
+  term      String   @db.VarChar(2)
+  unit      String   @db.VarChar(30)
+  category  String   @db.VarChar(10)
+  title     String   @db.VarChar(60)
+  summary   String   @db.VarChar(200)
+  body      Json
+  keywords  Json
+  order     Int      @default(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  @@unique([subject, grade, term, title])
+  @@index([subject, grade, term, unit])
+  @@map("st_cards")
+}
+
+model CardFavorite {
+  id        String   @id @default(uuid()) @db.Char(36)
+  familyId  String   @map("family_id") @db.Char(36)
+  childId   String   @map("child_id") @db.Char(36)
+  cardId    String   @map("card_id") @db.Char(36)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+  @@unique([childId, cardId])
+  @@index([familyId, childId])
+  @@map("st_card_favorites")
+}

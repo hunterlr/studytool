@@ -1,0 +1,31 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.npm-cache/
+
+# 本机环境变量，部署另用 deploy/.env
+server/.env
+app/.env.local
+app/.env.production.local
+
+# 运行期文件
+server/uploads/
+*.log
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 临时
+Microsoft/
+.npm-app-install.log
+
+# 本地工具（开发者工具、MCP 脚本）
+.tools/
+
+# 生产环境变量
+app/.env.production
+
+# 本地备份
+.backup/
+

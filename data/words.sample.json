@@ -1,0 +1,30 @@
+[
+  {
+    "subject": "en",
+    "edition": "外研版",
+    "grade": 7,
+    "term": "上",
+    "unit": "Module 1",
+    "lesson": "Unit 1",
+    "order": 1,
+    "text": "healthy",
+    "phonetic": "/ˈhelθi/",
+    "meaning": "健康的",
+    "sentence": "Keep healthy by eating well.",
+    "answers": [],
+    "hint": "h _ _ l t h y",
+    "audio": "en-7a-m1u1-001.mp3"
+  },
+  {
+    "subject": "zh",
+    "edition": "人教部编版",
+    "grade": 4,
+    "term": "上",
+    "unit": "第一单元",
+    "lesson": "观潮",
+    "order": 1,
+    "text": "奇观",
+    "pinyin": "qí guān",
+    "hint": ""
+  }
+]

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M3 界面设计 · 打卡与家长视图</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#fff; --ink:#1f2a44; --sub:#5d6b85; --line:#e3e9f2;
+    --blue:#3b6ef5; --blue-soft:#eaf0ff; --green:#18a978; --green-soft:#e6f7f1;
+    --orange:#f08c3c; --orange-soft:#fff2e6; --purple:#7a5cf0; --red:#e5484d;
+    --shadow:0 4px 18px rgba(31,42,68,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+  .hero{background:linear-gradient(135deg,#f08c3c 0%,#f5ac6b 45%,#3b6ef5 100%);color:#fff;padding:44px 0 38px;margin-bottom:24px}
+  .hero h1{margin:0 0 10px;font-size:29px}
+  .hero p{margin:4px 0;font-size:14px;opacity:.94}
+  .hero .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .hero .tags span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);padding:4px 12px;border-radius:999px;font-size:12.5px}
+
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:38px 0 4px}
+  .sec-head .no{font-size:12px;font-weight:700;color:#fff;background:var(--orange);border-radius:6px;padding:2px 9px}
+  .sec-head h2{margin:0;font-size:21px}
+  .sec-head .desc{color:var(--sub);font-size:13px;margin-left:auto}
+  .sec-note{color:var(--sub);font-size:13px;margin:0 0 18px}
+
+  .grid{display:flex;flex-wrap:wrap;gap:32px 28px;margin-top:16px}
+  .item{width:391px}
+  .cap{font-size:13.5px;font-weight:700;margin-bottom:6px}
+  .cap span{font-weight:400;color:var(--sub);font-size:12px;margin-left:6px}
+  .note{font-size:12px;color:var(--sub);line-height:1.75;margin-top:9px}
+  .note b{color:var(--ink)}
+
+  .frame{width:391px;background:#22293a;border-radius:30px;padding:8px;box-shadow:0 10px 30px rgba(31,42,68,.18)}
+  .screen{width:375px;height:720px;background:#f7f9fd;border-radius:23px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+  .sbar{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:11px;color:#5d6b85}
+  .sbar .g{letter-spacing:2px;font-size:9px}
+  .nav{height:43px;flex:none;display:flex;align-items:center;padding:0 14px;background:#fff;border-bottom:1px solid var(--line);position:relative;font-size:16px;font-weight:700}
+  .nav .bk{width:30px;font-size:16px;color:#7b879c;font-weight:400}
+  .nav .tt{flex:1;text-align:center;margin-left:-30px}
+  .nav .ac{position:absolute;right:14px;font-size:13px;color:var(--blue);font-weight:600}
+  .content{flex:1;padding:14px;overflow:hidden;display:flex;flex-direction:column;min-height:0;position:relative}
+  .tabs{height:50px;flex:none;background:#fff;border-top:1px solid var(--line);display:flex}
+  .tabs div{flex:1;display:flex;align-items:center;justify-content:center;font-size:12px;color:#9aa5bb}
+  .tabs div.on{color:var(--blue);font-weight:700}
+
+  .btn{height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:600}
+  .b-primary{background:var(--blue);color:#fff}
+  .b-orange{background:var(--orange);color:#fff}
+  .b-ghost{background:#fff;color:var(--blue);border:1px solid #c9d6f7}
+  .b-plain{background:#eef1f7;color:var(--sub)}
+  .footbar{flex:none;padding:10px 14px 14px;background:#fff;border-top:1px solid var(--line);display:flex;gap:10px}
+  .footbar .btn{flex:1}
+  .cell-group{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;box-shadow:var(--shadow);margin-bottom:12px}
+  .cell{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .cell:last-child{border-bottom:0}
+  .cell .v{margin-left:auto;color:var(--sub);font-size:13px;display:flex;align-items:center;gap:6px}
+  .ar{color:#c2cadb}
+  .hint{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 2px 0}
+
+  /* 打卡条 */
+  .kid{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .kid .av{width:32px;height:32px;border-radius:10px;background:linear-gradient(150deg,#f08c3c,#f5ac6b);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .kid b{font-size:14px}
+  .kid span{font-size:11px;color:var(--sub)}
+  .checkin{background:linear-gradient(150deg,#fff8f0,#ffeede);border:1px solid #f7d9b6;border-radius:16px;padding:14px;margin-bottom:14px;position:relative}
+  .checkin .head{display:flex;align-items:baseline;gap:6px}
+  .checkin .head b{font-size:24px;color:#c26a16;line-height:1.1}
+  .checkin .head span{font-size:12px;color:#a86a2c}
+  .checkin .share{position:absolute;right:12px;top:12px;font-size:11.5px;color:#c26a16;border:1px solid #efc79a;background:#fff;border-radius:999px;padding:2px 10px}
+  .dots7{display:flex;justify-content:space-between;margin-top:14px;padding:0 2px}
+  .dots7 div{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .dots7 i{width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #f0d3b2;display:block}
+  .dots7 i.on{background:var(--orange);border-color:var(--orange)}
+  .dots7 span{font-size:9px;color:#b08a63}
+  .dots7 div.today span{color:#c26a16;font-weight:700}
+
+  /* 月历 */
+  .mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .mhead b{font-size:15px}
+  .mhead .ar{font-size:16px;color:#9aa5bb;padding:0 8px}
+  .streakline{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:12px;color:var(--sub);margin-bottom:12px;display:flex;justify-content:space-between}
+  .streakline b{color:var(--orange);font-size:15px}
+  .weekhead{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:10.5px;color:#9aa5bb;margin-bottom:6px}
+  .month{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 8px}
+  .day{height:42px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--ink);position:relative}
+  .day.mute{color:#d3d8e2}
+  .day.on{background:var(--orange-soft);font-weight:700;color:#a75f10}
+  .day.today{outline:1px solid #f3c08a}
+  .day i{width:5px;height:5px;border-radius:50%;background:var(--orange);position:absolute;bottom:5px}
+  .legend{font-size:11px;color:#9aa5bb;margin-top:8px}
+
+  /* 弹层 */
+  .overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;z-index:5}
+  .mask{position:absolute;inset:0;background:rgba(24,28,36,.4)}
+  .sheet{position:relative;background:#fff;border-radius:18px 18px 0 0;padding:10px 16px 16px}
+  .sheet h4{text-align:center;font-size:15px;margin:6px 0 12px}
+  .opt{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font-size:14px}
+  .opt .ic{width:26px;height:26px;border-radius:8px;background:var(--orange-soft);display:flex;align-items:center;justify-content:center;font-size:13px}
+  .opt .v{margin-left:auto;color:#9aa5bb;font-size:12px}
+  .switchrow{display:flex;align-items:center;justify-content:space-between;padding:10px 2px;font-size:13px;color:var(--sub)}
+  .switchrow .sw{width:42px;height:24px;border-radius:12px;background:#dce1ea;position:relative}
+  .switchrow .sw i{position:absolute;left:2px;top:2px;width:20px;height:20px;border-radius:50%;background:#fff}
+  .switchrow .sw.on{background:var(--orange)}
+  .switchrow .sw.on i{left:20px}
+
+  /* 分享卡片 */
+  .cardstage{flex:1;display:flex;align-items:center;justify-content:center;background:#2b3140;border-radius:14px;margin-bottom:12px;padding:14px}
+  .sharecard{width:300px;height:400px;background:linear-gradient(160deg,#fff8f0,#ffeede);border-radius:14px;padding:24px;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+  .sharecard .top{font-size:12px;color:#b07a3c;letter-spacing:1px}
+  .sharecard .big{display:flex;align-items:baseline;gap:6px;margin:10px 0 4px}
+  .sharecard .big b{font-size:64px;line-height:1;color:#c26a16}
+  .sharecard .big span{font-size:15px;color:#a86a2c}
+  .sharecard .sub{font-size:11.5px;color:#8a6a4a;line-height:1.9}
+  .sharecard .spacer{flex:1}
+  .sharecard .foot{font-size:10px;color:#b08a63;border-top:1px solid #f0d3b2;padding-top:8px}
+
+  /* 家长视图 */
+  .range{display:flex;background:#eef1f7;border-radius:9px;padding:3px;margin-bottom:12px}
+  .range div{flex:1;text-align:center;padding:6px 0;font-size:12.5px;color:var(--sub);border-radius:7px}
+  .range div.on{background:#fff;color:var(--blue);font-weight:700}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .pcard .ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .pcard .ph .av{width:26px;height:26px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+  .pcard .ph b{font-size:13.5px}
+  .pcard .ph span{margin-left:auto;font-size:11px;color:#9aa5bb}
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+  .pgrid div{background:#f8fafd;border-radius:8px;padding:7px 8px}
+  .pgrid b{display:block;font-size:17px;line-height:1.3}
+  .pgrid span{font-size:10px;color:var(--sub)}
+  .trend{height:56px;background:#f8fafd;border-radius:8px;padding:4px}
+  .trend svg{display:block;width:100%;height:100%}
+  .ptable{font-size:11px;color:var(--sub)}
+  .ptable .r{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .ptable .r:last-child{border-bottom:0}
+
+  footer{margin:50px 0 40px;padding-top:16px;border-top:1px solid var(--line);color:#96a0b5;font-size:12px;line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>M3 界面设计 · 打卡与家长视图</h1>
+    <p>依据 <b>规划-v2\M3-打卡与家长视图.md</b> 与 <b>docs\M3-开工方案.md</b>；只做自动打卡、月历、分享卡片、家长视图。</p>
+    <p>7 屏：首页打卡条、我的记录月历、某天明细、分享弹层、分享卡片、家长视图两周。</p>
+    <div class="tags"><span>自动打卡</span><span>连续天数</span><span>分享只带数字</span><span>不做排行</span><span>7 屏</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="sec-head"><span class="no">01</span><h2>打卡条与我的记录</h2><span class="desc">首页改动的部分</span></div>
+  <p class="sec-note">打卡条放在孩子切换条下面：左边连续天数，右边分享，下面 7 个圆点。点进去是月历，点某天看当天做了什么。</p>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">01 首页<span>打卡条</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="kid"><div class="av">老</div><div><b>老大</b><br><span>七年级 · 上</span></div></div>
+
+          <div class="checkin">
+            <div class="share">分享</div>
+            <div class="head"><b>连续打卡 5 天</b><span>今天已完成</span></div>
+            <div class="dots7">
+              <div><i class="on"></i><span>五</span></div>
+              <div><i class="on"></i><span>六</span></div>
+              <div><i></i><span>日</span></div>
+              <div><i class="on"></i><span>一</span></div>
+              <div><i class="on"></i><span>二</span></div>
+              <div><i class="on"></i><span>三</span></div>
+              <div class="today"><i class="on"></i><span>今天</span></div>
+            </div>
+          </div>
+
+          <div class="cell-group">
+            <div class="cell"><span>听写</span><div class="v">今天 1 次<text class="ar">›</text></div></div>
+            <div class="cell"><span>错题本</span><div class="v">可重做 5 道<text class="ar">›</text></div></div>
+          </div>
+
+          <text class="hint">点打卡条看月历；「分享」只把数字发出去，不带名字和照片。</text>
+        </div>
+        <div class="tabs"><div class="on">首页</div><div>听写</div><div>错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">今天没记录时，标题换成「今天还没打卡」，连续天数显示到昨天为止，圆点最后一个是空心。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">02 我的记录<span>月历</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">我的记录</span></div>
+        <div class="content">
+          <div class="streakline"><span>最长连续</span><span><b>7</b> 天</span></div>
+          <div class="mhead"><span class="ar">‹</span><b>2026 年 11 月</b><span class="ar">›</span></div>
+          <div class="weekhead"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+          <div class="month">
+            <div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day">1</div>
+            <div class="day">2</div><div class="day on">3<i></i></div><div class="day">4</div><div class="day on">5<i></i></div><div class="day">6</div><div class="day on">7<i></i></div><div class="day on">8<i></i></div>
+            <div class="day">9</div><div class="day">10</div><div class="day on">11<i></i></div><div class="day">12</div><div class="day">13</div><div class="day on">14<i></i></div><div class="day">15</div>
+            <div class="day">16</div><div class="day on">17<i></i></div><div class="day">18</div><div class="day">19</div><div class="day on">20<i></i></div><div class="day">21</div><div class="day">22</div>
+            <div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day on">26<i></i></div><div class="day on today">27<i></i></div><div class="day">28</div><div class="day">29</div>
+            <div class="day">30</div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div>
+          </div>
+          <text class="legend">有记录的日子点亮；点一天看当天做了什么。</text>
+        </div>
+      </div></div>
+      <p class="note">月历按周一开始；圆点是「有记录」，不区分听写还是错题。最长连续放顶部一行，不做排行榜。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">03 我的记录<span>点某天</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">我的记录</span></div>
+        <div class="content">
+          <div class="streakline"><span>最长连续</span><span><b>7</b> 天</span></div>
+          <div class="mhead"><span class="ar">‹</span><b>2026 年 11 月</b><span class="ar">›</span></div>
+          <div class="weekhead"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+          <div class="month">
+            <div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day">1</div>
+            <div class="day">2</div><div class="day on">3<i></i></div><div class="day">4</div><div class="day on">5<i></i></div><div class="day">6</div><div class="day on">7<i></i></div><div class="day on">8<i></i></div>
+            <div class="day">9</div><div class="day">10</div><div class="day on">11<i></i></div><div class="day">12</div><div class="day">13</div><div class="day on">14<i></i></div><div class="day">15</div>
+            <div class="day">16</div><div class="day on">17<i></i></div><div class="day">18</div><div class="day">19</div><div class="day on">20<i></i></div><div class="day">21</div><div class="day">22</div>
+            <div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day on">26<i></i></div><div class="day on today">27<i></i></div><div class="day">28</div><div class="day">29</div>
+            <div class="day">30</div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div><div class="day mute"></div>
+          </div>
+          <div class="overlay">
+            <div class="mask"></div>
+            <div class="sheet">
+              <h4>11 月 26 日 · 周三</h4>
+              <div class="cell" style="padding:12px 0"><span>英语听写</span><div class="v">1 次 · 12 个词</div></div>
+              <div class="cell" style="padding:12px 0"><span>重做错题</span><div class="v">2 道</div></div>
+              <div class="cell" style="padding:12px 0;border-bottom:0"><span>背诵复习</span><div class="v">0 轮</div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">明细只列当天有的项目；背诵 P1 才有，现在恒为 0，也可以整行不显示。</p>
+    </div>
+
+  </div>
+
+  <div class="sec-head"><span class="no">02</span><h2>分享</h2><span class="desc">只带数字</span></div>
+  <p class="sec-note">分享入口只在打卡条右侧；弹层两项，昵称开关默认关。朋友圈本期不开放。</p>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">04 分享弹层</div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="content">
+          <div class="kid"><div class="av">老</div><div><b>老大</b><br><span>七年级 · 上</span></div></div>
+          <div class="checkin">
+            <div class="head"><b>连续打卡 5 天</b><span>今天已完成</span></div>
+            <div class="dots7">
+              <div><i class="on"></i><span>五</span></div><div><i class="on"></i><span>六</span></div>
+              <div><i></i><span>日</span></div><div><i class="on"></i><span>一</span></div>
+              <div><i class="on"></i><span>二</span></div><div><i class="on"></i><span>三</span></div>
+              <div class="today"><i class="on"></i><span>今天</span></div>
+            </div>
+          </div>
+          <div class="overlay">
+            <div class="mask"></div>
+            <div class="sheet">
+              <h4>分享</h4>
+              <div class="opt"><div class="ic">↓</div><span>保存卡片到相册</span><div class="v">›</div></div>
+              <div class="opt"><div class="ic">↗</div><span>转发给好友</span><div class="v">›</div></div>
+              <div class="switchrow"><span>卡片上显示昵称</span><div class="sw"><i></i></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tabs"><div class="on">首页</div><div>听写</div><div>错题本</div><div>我的</div></div>
+      </div></div>
+      <p class="note">开关默认关。转发用 `onShareAppMessage`，标题静态、落地首页，不带家庭数据；保存卡片前申请相册权限。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">05 分享卡片<span>canvas 预览</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">分享</span></div>
+        <div class="content">
+          <div class="cardstage">
+            <div class="sharecard">
+              <div class="top">学习记录</div>
+              <div class="big"><b>5</b><span>天连续打卡</span></div>
+              <div class="sub">本周听写 6 次 · 重做错题 3 道 · 背诵 0 轮</div>
+              <div class="spacer"></div>
+              <div class="foot">我用学习小工具记录每天的练习</div>
+            </div>
+          </div>
+          <text class="hint" style="text-align:center">卡片宽 750 · 高 1000，保存到相册是 2 倍图</text>
+        </div>
+        <div class="footbar"><div class="btn b-orange">保存到相册</div></div>
+      </div></div>
+      <p class="note">不带昵称（开关关时）、学校、照片、正确率；底部那句是固定文案，不做「分享得…」的引导。</p>
+    </div>
+
+  </div>
+
+  <div class="sec-head"><span class="no">03</span><h2>家长视图</h2><span class="desc">只读数字</span></div>
+  <p class="sec-note">每个孩子一张卡，四块数字加一条趋势；可切本周 / 近 30 天。文字只陈述数字。</p>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">06 家长视图<span>本周</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">家长视图</span></div>
+        <div class="content">
+          <div class="range"><div class="on">本周</div><div>近 30 天</div></div>
+
+          <div class="pcard">
+            <div class="ph"><div class="av" style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)">老</div><b>老大</b><span>七年级</span></div>
+            <div class="pgrid">
+              <div><b>5</b><span>连续打卡</span></div>
+              <div><b>4</b><span>本周有记录</span></div>
+              <div><b>86%</b><span>听写正确率</span></div>
+            </div>
+            <div class="pgrid">
+              <div><b>6</b><span>本周听写</span></div>
+              <div><b>5</b><span>待重做错题</span></div>
+              <div><b>3</b><span>本周做对</span></div>
+            </div>
+          </div>
+
+          <div class="pcard">
+            <div class="ph"><div class="av" style="background:linear-gradient(150deg,#f08c3c,#f5ac6b)">老</div><b>老二</b><span>四年级</span></div>
+            <div class="pgrid">
+              <div><b>2</b><span>连续打卡</span></div>
+              <div><b>2</b><span>本周有记录</span></div>
+              <div><b>92%</b><span>听写正确率</span></div>
+            </div>
+            <div class="pgrid">
+              <div><b>3</b><span>本周听写</span></div>
+              <div><b>1</b><span>待重做错题</span></div>
+              <div><b>2</b><span>本周做对</span></div>
+            </div>
+          </div>
+
+          <text class="hint">两个孩子各看各的，不做对比。</text>
+        </div>
+      </div></div>
+      <p class="note">92% 这类正确率只在有记录时显示；没有记录显示「—」，不写「优秀」「需加强」。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">07 家长视图<span>近 30 天 + 明细</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">家长视图</span></div>
+        <div class="content">
+          <div class="range"><div>本周</div><div class="on">近 30 天</div></div>
+
+          <div class="pcard">
+            <div class="ph"><div class="av" style="background:linear-gradient(150deg,#3b6ef5,#5b8cff)">老</div><b>老大</b><span>近 30 天</span></div>
+            <div class="trend">
+              <svg viewBox="0 0 300 48" preserveAspectRatio="none">
+                <polyline points="4,36 34,30 64,32 94,20 124,24 154,14 184,18 214,10 244,16 274,8 296,12"
+                  fill="none" stroke="#3b6ef5" stroke-width="2"/>
+                <circle cx="296" cy="12" r="3" fill="#3b6ef5"/>
+              </svg>
+            </div>
+            <div class="ptable" style="margin-top:8px">
+              <div class="r"><span>11-27</span><span>听写 1 次 · 重做 2 道</span></div>
+              <div class="r"><span>11-26</span><span>听写 2 次 · 重做 1 道</span></div>
+              <div class="r"><span>11-25</span><span>听写 1 次</span></div>
+            </div>
+          </div>
+
+          <text class="hint">折线是每天听写正确率；没有记录的日子断开，不补零。</text>
+        </div>
+      </div></div>
+      <p class="note">最近 7 天明细固定在卡片底部；30 天档只换数字与折线长度，卡片结构不变。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">这版的取舍</div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)">
+        <div class="cell"><span>打卡条位置</span><div class="v" style="text-align:right">首页孩子切换条下面</div></div>
+        <div class="cell"><span>月历</span><div class="v" style="text-align:right">只标有无记录，不按项目分色</div></div>
+        <div class="cell"><span>分享</span><div class="v" style="text-align:right">只保存卡片和转发，朋友圈暂不开放</div></div>
+        <div class="cell"><span>家长视图</span><div class="v" style="text-align:right">只给数字，不做评分和评语</div></div>
+        <div class="cell"><span>没画</span><div class="v" style="text-align:right">推送、排行、积分、成就、孩子间对比</div></div>
+        <div class="cell"><span>待确认</span><div class="v" style="text-align:right">打卡条按当前孩子显示；背诵 P1 后是否加一块</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    M3 界面设计 · 2026-11-27 · 7 屏 · 自动打卡、月历、分享卡片、家长视图；朋友圈与背诵块未画。<br>
+    色值：打卡橙 #f08c3c、主蓝 #3b6ef5、通过绿 #18a978；卡片圆角 28rpx、按钮 88rpx。
+  </footer>
+
+</div>
+</body>
+</html>

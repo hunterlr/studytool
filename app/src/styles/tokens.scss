@@ -1,0 +1,154 @@
+/* 全局色板与字号；页面只用这里定义的变量 */
+page {
+  --c-blue: #3b6ef5;
+  --c-blue-soft: #eaf0ff;
+  --c-green: #18a978;
+  --c-green-soft: #e6f7f1;
+  --c-orange: #f08c3c;
+  --c-orange-soft: #fff2e6;
+  --c-purple: #7a5cf0;
+  --c-teal: #2b8fa8;
+  --c-teal-soft: #e6f5f8;
+  --c-red: #e5484d;
+  --c-red-soft: #ffeded;
+  --c-ink: #1f2a44;
+  --c-sub: #58657c;
+  --c-line: #e5eaf3;
+  --c-bg: #f7f9fd;
+  --c-card: #ffffff;
+  --c-muted: #8b96aa;
+  --radius-card: 28rpx;
+  --radius-btn: 22rpx;
+  --gap: 24rpx;
+  --pad: 32rpx;
+
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 30rpx;
+  line-height: 1.65;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 0 var(--pad);
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--c-card);
+  border: 1rpx solid var(--c-line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 10rpx 30rpx rgba(31, 42, 68, 0.05);
+}
+
+/* 区块小标题：列表、分组、卡片区通用 */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 4rpx 4rpx 14rpx;
+}
+
+.sec-title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.sec-more {
+  font-size: 22rpx;
+  color: var(--c-sub);
+}
+
+.btn {
+  height: 88rpx;
+  border-radius: var(--radius-btn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 31rpx;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--c-blue);
+  color: #fff;
+  box-shadow: 0 12rpx 28rpx rgba(59, 110, 245, 0.24);
+}
+
+.btn-ghost {
+  background: #fff;
+  color: var(--c-blue);
+  border: 1rpx solid #c9d6f7;
+}
+
+.btn-plain {
+  background: #eef1f7;
+  color: var(--c-sub);
+}
+
+.btn-danger {
+  background: var(--c-red);
+  color: #fff;
+}
+
+.tag {
+  font-size: 22rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 999rpx;
+  font-weight: 600;
+}
+
+.tag-warn {
+  color: #a75f10;
+  background: var(--c-orange-soft);
+}
+
+.tag-plain {
+  color: var(--c-sub);
+  background: #f0f3f9;
+}
+
+.muted {
+  color: var(--c-sub);
+}
+
+.hint {
+  font-size: 24rpx;
+  color: var(--c-sub);
+  line-height: 1.7;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid var(--c-line);
+  font-size: 29rpx;
+}
+
+.cell:last-child {
+  border-bottom: 0;
+}
+
+.cell .v {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  color: var(--c-sub);
+  font-size: 27rpx;
+}
+
+.cell .arrow {
+  color: #c2cadb;
+  margin-left: 8rpx;
+}
+
+.cell-group {
+  background: var(--c-card);
+  border: 1rpx solid var(--c-line);
+  border-radius: var(--radius-card);
+  padding: 0 28rpx;
+  margin-bottom: var(--gap);
+}

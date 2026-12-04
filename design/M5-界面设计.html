@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5 界面设计 · 速查卡</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#fff; --ink:#1f2a44; --sub:#5d6b85; --line:#e3e9f2;
+    --blue:#3b6ef5; --blue-soft:#eaf0ff; --green:#18a978; --green-soft:#e6f7f1;
+    --orange:#f08c3c; --orange-soft:#fff2e6; --purple:#7a5cf0; --purple-soft:#f0ecff;
+    --teal:#2b8fa8; --teal-soft:#e6f5f8;
+    --red:#e5484d; --red-soft:#ffeded;
+    --shadow:0 4px 18px rgba(31,42,68,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+  .hero{background:linear-gradient(135deg,#f08c3c 0%,#f5b26b 45%,#3b6ef5 100%);color:#fff;padding:44px 0 38px;margin-bottom:24px}
+  .hero h1{margin:0 0 10px;font-size:29px}
+  .hero p{margin:4px 0;font-size:14px;opacity:.95}
+  .hero .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .hero .tags span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);padding:4px 12px;border-radius:999px;font-size:12.5px}
+
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:38px 0 4px}
+  .sec-head .no{font-size:12px;font-weight:700;color:#fff;background:var(--teal);border-radius:6px;padding:2px 9px}
+  .sec-head h2{margin:0;font-size:21px}
+  .sec-head .desc{color:var(--sub);font-size:13px;margin-left:auto}
+  .sec-note{color:var(--sub);font-size:13px;margin:0 0 18px}
+
+  .grid{display:flex;flex-wrap:wrap;gap:32px 28px;margin-top:16px}
+  .item{width:391px}
+  .cap{font-size:13.5px;font-weight:700;margin-bottom:6px}
+  .cap span{font-weight:400;color:var(--sub);font-size:12px;margin-left:6px}
+  .note{font-size:12px;color:var(--sub);line-height:1.75;margin-top:9px}
+  .note b{color:var(--ink)}
+
+  .frame{width:391px;background:#22293a;border-radius:30px;padding:8px;box-shadow:0 10px 30px rgba(31,42,68,.18)}
+  .screen{width:375px;height:720px;background:#f7f9fd;border-radius:23px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+  .sbar{height:26px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:11px;color:#5d6b85}
+  .sbar .g{letter-spacing:2px;font-size:9px}
+  .nav{height:43px;flex:none;display:flex;align-items:center;padding:0 14px;background:#fff;border-bottom:1px solid var(--line);position:relative;font-size:16px;font-weight:700}
+  .nav .bk{width:30px;font-size:16px;color:#7b879c;font-weight:400}
+  .nav .tt{flex:1;text-align:center;margin-left:-30px}
+  .nav .ac{position:absolute;right:14px;font-size:13px;color:var(--blue);font-weight:600}
+  .content{flex:1;padding:14px;overflow:hidden;display:flex;flex-direction:column;min-height:0;position:relative}
+  .tabs{height:50px;flex:none;background:#fff;border-top:1px solid var(--line);display:flex}
+  .tabs div{flex:1;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:#9aa5bb}
+  .tabs div.on{color:var(--blue);font-weight:700}
+
+  .btn{height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:600}
+  .b-primary{background:var(--blue);color:#fff}
+  .b-teal{background:var(--teal);color:#fff;box-shadow:0 8px 18px rgba(43,143,168,.24)}
+  .b-ghost{background:#fff;color:var(--teal);border:1px solid #b7dbe4}
+  .b-plain{background:#eef1f7;color:var(--sub)}
+  .footbar{flex:none;padding:10px 14px 14px;background:#fff;border-top:1px solid var(--line);display:flex;gap:10px}
+  .footbar .btn{flex:1}
+  .hint{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 2px 0}
+  .tag{font-size:11px;border-radius:999px;padding:2px 9px;font-weight:600;display:inline-block}
+  .t-teal{color:var(--teal);background:var(--teal-soft)}
+  .t-green{color:var(--green);background:var(--green-soft)}
+  .t-orange{color:#a75f10;background:var(--orange-soft)}
+  .t-blue{color:var(--blue);background:var(--blue-soft)}
+  .t-purple{color:var(--purple);background:var(--purple-soft)}
+  .t-plain{color:var(--sub);background:#f0f3f9}
+
+  /* 速查首页 */
+  .searchbox{height:44px;background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;gap:8px;padding:0 12px;color:#aab4c8;font-size:13.5px;box-shadow:var(--shadow)}
+  .searchbox .mg{width:15px;height:15px;border:2px solid #b9c3d6;border-radius:50%;position:relative}
+  .searchbox .mg::after{content:"";position:absolute;width:2px;height:7px;background:#b9c3d6;transform:rotate(45deg);right:-3px;bottom:-4px}
+  .subjrow{display:flex;gap:10px;margin-top:14px}
+  .subjrow .s{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;box-shadow:var(--shadow)}
+  .subjrow .s .ic{width:38px;height:38px;border-radius:12px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700}
+  .subjrow .s b{font-size:14px;display:block;line-height:1.2}
+  .subjrow .s span{font-size:11px;color:var(--sub)}
+  .subjrow .s.off{opacity:.55}
+  .sect{display:flex;align-items:center;margin:16px 0 8px}
+  .sect b{font-size:13.5px}
+  .sect .more{margin-left:auto;font-size:11.5px;color:var(--sub)}
+  .recent{display:flex;flex-direction:column;gap:8px}
+  .recent .r{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+  .recent .r b{font-size:13.5px;font-weight:600;display:block;line-height:1.35}
+  .recent .r span{font-size:11px;color:var(--sub)}
+  .recent .r .v{margin-left:auto;color:#c2cadb}
+  .favline{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;box-shadow:var(--shadow);font-size:13.5px}
+  .favline .ic{width:30px;height:30px;border-radius:9px;background:var(--orange-soft);color:#a75f10;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .favline .v{margin-left:auto;font-size:11.5px;color:var(--sub)}
+
+  /* 列表 */
+  .filter{display:flex;gap:8px;margin-bottom:10px}
+  .chip{font-size:12px;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--sub)}
+  .chip.on{background:var(--blue-soft);border-color:#c9d7ff;color:var(--blue);font-weight:600}
+  .grouptitle{font-size:12px;color:var(--sub);margin:12px 2px 6px;display:flex;align-items:center;gap:6px}
+  .grouptitle b{color:var(--ink);font-size:12.5px}
+  .cl{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;box-shadow:var(--shadow)}
+  .cl .main{flex:1;min-width:0}
+  .cl b{font-size:14px;display:block;line-height:1.4}
+  .cl p{margin:2px 0 0;font-size:11.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cl .v{color:#c2cadb;font-size:12px;margin-top:2px}
+
+  /* 详情 */
+  .dhead{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+  .dhead .path{font-size:11px;color:var(--sub)}
+  .dhead h3{margin:4px 0 6px;font-size:19px;line-height:1.35}
+  .dhead .sum{font-size:12.5px;color:var(--sub);margin:0}
+  .body-blocks{margin-top:10px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+  .blk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:var(--shadow)}
+  .blk .lb{font-size:10.5px;color:#9aa5bb;letter-spacing:.4px;margin-bottom:5px}
+  .blk p{margin:0;font-size:13.5px;line-height:1.85}
+  .blk ul{margin:0;padding-left:17px;font-size:13px;line-height:1.9}
+  .blk table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .blk th,.blk td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+  .blk th{color:var(--sub);font-weight:600;background:#fafbfe}
+  .blk tr:last-child td{border-bottom:0}
+  .tablewrap{overflow-x:auto}
+  .rel{margin-top:12px}
+  .rel b{font-size:12.5px}
+  .rel .r{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);margin-top:7px}
+  .rel .r .v{margin-left:auto;color:#c2cadb}
+
+  /* 详情页压缩排版，保证一屏放得下 */
+  .screen.detail .content{padding:12px}
+  .screen.detail .dhead{padding:12px}
+  .screen.detail .dhead h3{font-size:18px;margin:3px 0 4px}
+  .screen.detail .dhead .sum{font-size:12px;line-height:1.6}
+  .screen.detail .body-blocks{gap:8px;margin-top:8px}
+  .screen.detail .blk{padding:9px 11px}
+  .screen.detail .blk .lb{margin-bottom:3px}
+  .screen.detail .blk p{font-size:12.5px;line-height:1.65}
+  .screen.detail .blk ul{font-size:12px;line-height:1.7}
+  .screen.detail .blk th,.screen.detail .blk td{padding:5px 6px;font-size:12px}
+  .screen.detail .rel{margin-top:9px}
+  .screen.detail .rel .r{margin-top:5px;font-size:12px}
+
+  /* 搜索 */
+  .searchbar{height:40px;background:#fff;border:1px solid #c9d7ff;border-radius:11px;display:flex;align-items:center;gap:8px;padding:0 11px;font-size:13.5px}
+  .searchbar .q{flex:1}
+  .searchbar .clr{color:#b9c3d6;font-size:15px}
+  .srgroup{margin-top:12px}
+  .srgroup .gt{font-size:11.5px;color:var(--sub);margin:0 2px 6px;display:flex}
+  .srgroup .gt b{color:var(--ink)}
+  .sr{margin-bottom:8px}
+  .sr .hl{color:var(--orange);font-weight:700}
+
+  /* 空态 */
+  .emptybox{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--sub)}
+  .emptybox .ic{width:64px;height:64px;border-radius:20px;background:#fff;border:1px dashed #cfd8e8;display:flex;align-items:center;justify-content:center;font-size:24px;color:#b9c3d6;margin-bottom:12px}
+  .emptybox b{font-size:15px;color:var(--ink)}
+  .emptybox p{font-size:12px;margin:6px 0 0;line-height:1.8}
+
+  footer{color:var(--sub);font-size:12px;padding:36px 0 60px;line-height:1.9;border-top:1px solid var(--line);margin-top:40px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>M5 界面设计 · 速查卡</h1>
+    <p>按学科、年级、学期、分组浏览；关键词搜索；最近查看与收藏；一页一卡。</p>
+    <p>不做课程目录、学习进度、「学完」标记、视频、练习与解锁。</p>
+    <div class="tags"><span>5 屏 · 4 组</span><span>tabBar 第 3 项</span><span>卡片全局共享</span><span>不绑教材版本</span><span>全部免费</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="sec-head"><span class="no">01</span><h2>速查首页</h2><span class="desc">搜索 · 学科入口 · 最近查看 · 收藏</span></div>
+  <p class="sec-note">tabBar 加到 5 项，速查排第 3。学科入口显示当前孩子年级的卡数；年级在孩子切换后自动跟着变，首页不额外放切换器。</p>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">01 速查首页<span>七年级 · 上</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="tt" style="margin-left:0">速查</span></div>
+        <div class="content">
+          <div class="searchbox"><span class="mg"></span><span>搜知识点、语法、公式、方法</span></div>
+
+          <div class="subjrow">
+            <div class="s"><div class="ic" style="background:linear-gradient(150deg,#e06a5a,#f0917f)">语</div><b>语文</b><span>8 张</span></div>
+            <div class="s"><div class="ic" style="background:linear-gradient(150deg,#3b6ef5,#6f95ff)">数</div><b>数学</b><span>10 张</span></div>
+            <div class="s"><div class="ic" style="background:linear-gradient(150deg,#2b8fa8,#57bdd1)">英</div><b>英语</b><span>12 张</span></div>
+          </div>
+
+          <div class="sect"><b>最近查看</b><span class="more">6 条</span></div>
+          <div class="recent">
+            <div class="r"><div><b>现在完成时</b><span>英语 · 语法卡</span></div><div class="v">›</div></div>
+            <div class="r"><div><b>三角形面积</b><span>数学 · 知识卡</span></div><div class="v">›</div></div>
+            <div class="r"><div><b>赏析句子的答题公式</b><span>语文 · 方法卡</span></div><div class="v">›</div></div>
+          </div>
+
+          <div class="favline"><span class="ic">★</span><span>我的收藏</span><div class="v">3 张 ›</div></div>
+        </div>
+        <div class="tabs">
+          <div>首页</div><div>听写</div><div class="on">速查</div><div>错题本</div><div>我的</div>
+        </div>
+      </div></div>
+      <p class="note">最近查看只留 6 条，存在本机；收藏落库，换手机还在。学科卡数按当前孩子年级统计，0 张时置灰但可点进去看空态。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">这版的取舍</div>
+      <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)">
+        <div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span>分组方式</span><div style="margin-left:auto;color:var(--sub);text-align:right">按主题，不按课本单元</div></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span>收藏</span><div style="margin-left:auto;color:var(--sub);text-align:right">按孩子落库</div></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span>最近查看</span><div style="margin-left:auto;color:var(--sub);text-align:right">本地 6 条</div></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span>搜索</span><div style="margin-left:auto;color:var(--sub);text-align:right">标题 / 摘要 / 关键词</div></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span>正文</span><div style="margin-left:auto;color:var(--sub);text-align:right">文字 / 列表 / 表格；图片留接口</div></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:11px 0;font-size:13.5px"><span>没画</span><div style="margin-left:auto;color:var(--sub);text-align:right">进度、学完、视频、练习、解锁</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sec-head"><span class="no">02</span><h2>分组列表</h2><span class="desc">学科 → 年级 → 学期 → 分组</span></div>
+  <p class="sec-note">年级、学期默认当前孩子，可临时切换，不写回孩子档案。分组按主题，列表项只放类型标签、标题、一句摘要。</p>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">02 分组列表<span>英语 · 七年级 · 上</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">英语 · 七上</span></div>
+        <div class="content">
+          <div class="filter">
+            <span class="chip on">七年级</span><span class="chip">上</span><span class="chip">英语</span>
+          </div>
+
+          <div class="grouptitle"><b>时态</b> · 4 张</div>
+          <div class="cl"><div class="main"><b>现在完成时</b><p>have / has + 过去分词，强调对现在的影响。</p></div><span class="tag t-teal">语法卡</span><span class="v">›</span></div>
+          <div class="cl"><div class="main"><b>一般过去时</b><p>过去某个时间发生的动作，常和 yesterday 连用。</p></div><span class="tag t-teal">语法卡</span><span class="v">›</span></div>
+
+          <div class="grouptitle"><b>句型</b> · 3 张</div>
+          <div class="cl"><div class="main"><b>There be 句型</b><p>某地有某物，就近原则决定 be 动词单复数。</p></div><span class="tag t-blue">汇总表</span><span class="v">›</span></div>
+
+          <div class="grouptitle"><b>词汇辨析</b> · 3 张</div>
+          <div class="cl"><div class="main"><b>since 与 for 对照表</b><p>since 接时间点，for 接时间段。</p></div><span class="tag t-blue">汇总表</span><span class="v">›</span></div>
+
+          <div class="grouptitle"><b>写作</b> · 2 张</div>
+          <div class="cl"><div class="main"><b>书信开头结尾</b><p>称呼、正文、落款三段式，附 6 个常用句。</p></div><span class="tag t-purple">素材卡</span><span class="v">›</span></div>
+        </div>
+      </div></div>
+      <p class="note">分组标题带张数；同组内按 order 排。切年级学期只影响本页，不动孩子档案。</p>
+    </div>
+
+    <div class="item">
+      <div class="cap">03 空分组<span>还没录入</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">语文 · 四上</span></div>
+        <div class="content">
+          <div class="filter"><span class="chip on">四年级</span><span class="chip">上</span><span class="chip">语文</span><span class="chip">文言文</span></div>
+          <div class="emptybox">
+            <div class="ic">□</div>
+            <b>这部分内容还没录入</b>
+            <p>先看看别的分组，或者搜关键词。</p>
+            <div class="btn b-ghost" style="width:160px;margin-top:14px">返回全部分组</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">空分组不隐藏，直接说"还没录入"，不写"敬请期待"；搜索框在首页，这里不再放。</p>
+    </div>
+
+  </div>
+
+  <div class="sec-head"><span class="no">03</span><h2>卡片详情</h2><span class="desc">一页一卡 · 正文块 · 相关卡</span></div>
+  <p class="sec-note">顶部是所属路径和标题；正文按块渲染，表格可横向滚动；底部固定收藏按钮，相关卡最多 5 张。</p>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">04 详情<span>语法卡 + 表格</span></div>
+      <div class="frame"><div class="screen detail">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">卡片</span><span class="ac">☆ 收藏</span></div>
+        <div class="content">
+          <div class="dhead">
+            <div class="path">英语 · 七年级 · 上 · 时态</div>
+            <h3>现在完成时</h3>
+            <p class="sum">have / has + 过去分词，强调过去的动作对现在造成的影响。</p>
+          </div>
+
+          <div class="body-blocks">
+            <div class="blk">
+              <div class="lb">结构</div>
+              <p>肯定：主语 + have / has + 过去分词。<br>否定：haven’t / hasn’t + 过去分词。</p>
+            </div>
+            <div class="blk">
+              <div class="lb">例句</div>
+              <ul>
+                <li>I have lived here for ten years.</li>
+                <li>She has just finished her homework.</li>
+              </ul>
+            </div>
+            <div class="blk">
+              <div class="lb">since 与 for</div>
+              <div class="tablewrap">
+                <table>
+                  <tr><th>词</th><th>接什么</th><th>例子</th></tr>
+                  <tr><td>since</td><td>时间点</td><td>since 2019</td></tr>
+                  <tr><td>for</td><td>时间段</td><td>for three years</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="rel">
+            <b>同组还有</b>
+            <div class="r"><span>一般过去时</span><span class="tag t-teal">语法卡</span><span class="v">›</span></div>
+            <div class="r"><span>现在完成进行时</span><span class="tag t-teal">语法卡</span><span class="v">›</span></div>
+          </div>
+        </div>
+        <div class="footbar"><div class="btn b-teal">☆ 收藏</div></div>
+      </div></div>
+      <p class="note">正文块只有文字、列表、表格三类；表格容器横向滚动，单元格自动换行。收藏在右上和底部同状态，点了即时变色。</p>
+    </div>
+
+  </div>
+
+  <div class="sec-head"><span class="no">04</span><h2>搜索</h2><span class="desc">标题 / 摘要 / 关键词</span></div>
+  <p class="sec-note">结果按学科分组，关键词高亮；没有结果时给两个能搜到的词做例子，不让用户干瞪眼。</p>
+  <div class="grid">
+
+    <div class="item">
+      <div class="cap">05 搜索结果<span>since</span></div>
+      <div class="frame"><div class="screen">
+        <div class="sbar"><span>9:41</span><span class="g">●●●</span></div>
+        <div class="nav"><span class="bk">‹</span><span class="tt">搜索</span></div>
+        <div class="content">
+          <div class="searchbar"><span class="q"><span class="hl">since</span></span><span class="clr">✕</span></div>
+
+          <div class="srgroup">
+            <div class="gt"><b>英语</b>&nbsp;· 2 张</div>
+            <div class="cl sr"><div class="main"><b>现在完成时</b><p>have / has + 过去分词，常和 <span class="hl">since</span>、for 连用。</p></div><span class="tag t-teal">语法卡</span><span class="v">›</span></div>
+            <div class="cl sr"><div class="main"><b><span class="hl">since</span> 与 for 对照表</b><p><span class="hl">since</span> 接时间点，for 接时间段。</p></div><span class="tag t-blue">汇总表</span><span class="v">›</span></div>
+          </div>
+
+          <div class="srgroup">
+            <div class="gt"><b>数学</b>&nbsp;· 0 张</div>
+            <div class="hint" style="margin:0 2px">数学里没有匹配的卡。</div>
+          </div>
+        </div>
+      </div></div>
+      <p class="note">关键词在标题和摘要里标橙；只显示有结果的学科，空学科不占版面。搜不到时提示"换个关键词试试，比如：现在完成时、说明方法"。</p>
+    </div>
+
+  </div>
+
+  <div class="sec-head"><span class="no">05</span><h2>规则与取舍</h2><span class="desc">和文档对齐</span></div>
+  <div class="grid">
+    <div class="item" style="width:100%">
+      <div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 18px;box-shadow:var(--shadow)">
+        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span style="width:110px;flex:none;color:var(--sub)">卡片归属</span><span>全局共享，所有家庭读同一份；不绑教材版本，只按年级、学期、主题分组。</span></div>
+        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span style="width:110px;flex:none;color:var(--sub)">记录什么</span><span>只记最近查看（本地 6 条）和收藏（按孩子落库）；不记"看过""学过"，没有进度。</span></div>
+        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span style="width:110px;flex:none;color:var(--sub)">一屏一卡</span><span>一页一卡，纵向滚动；不做左右滑卡，避免误触和长卡截断。</span></div>
+        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span style="width:110px;flex:none;color:var(--sub)">图片</span><span>公式、图示的 image 块接口留着，首批 40 张不产图片，公式用文字或表格表达。</span></div>
+        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px"><span style="width:110px;flex:none;color:var(--sub)">文案</span><span>不出现课程、第 X 课、学习目标、进度、学完；标题用"……卡""……对照表""……速查"。</span></div>
+        <div style="display:flex;gap:12px;padding:12px 0;font-size:13.5px"><span style="width:110px;flex:none;color:var(--sub)">权益</span><span>全部免费；无解锁、无按内容收费、无广告位。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    M5 界面设计 · 2026-11-29 · 5 屏 · 覆盖速查首页、分组列表、空分组、详情、搜索。<br>
+    色值：速查主色橙 #f08c3c 用于入口图标与高亮，主蓝 #3b6ef5、青 #2b8fa8；卡片圆角 28rpx、按钮 88rpx；卡片全局，收藏按孩子。
+  </footer>
+
+</div>
+</body>
+</html>
