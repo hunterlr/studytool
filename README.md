@@ -1,5 +1,7 @@
 # StudyTool · 家庭学习
 
+**English** | [中文](#中文摘要)
+
 > A WeChat mini program for parents of primary-school children: nightly dictation, a mistake book
 > that actually gets reviewed, recitation scheduling, and a parent view.
 > uni-app (Vue 3) client + self-hosted Fastify/Prisma/MySQL server.
@@ -95,3 +97,18 @@ files are not included in this repository.
   as static files.
 - **Deferred by design.** Photograph-to-recognise and AI-assisted grading are planned but not
   built; the mistake book works without them.
+
+---
+
+## 中文摘要
+
+面向小学家长的微信小程序：每晚听写、错题本、背诵复习、速查卡、打卡和家长视图。uni-app（Vue 3）
+客户端 + 自建 Fastify / Prisma / MySQL 服务端。
+
+听写是家长没法外包的那部分作业：每天二十分钟，写完就扔，唯一记录是没人再翻的本子。孩子写错的
+词恰恰最该重复，可这信息每晚都被丢掉。
+
+这个小程序把那本本子留下来：选课本 → 单元 → 词表，跑一次听写，错的词进错题本，带错因标签和
+作业纸照片；错题本再喂给复习计划，下次就从真正错过的词里出题。
+
+完整中文说明见 [README.zh-CN.md](README.zh-CN.md)。
